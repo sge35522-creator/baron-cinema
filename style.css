@@ -284,6 +284,16 @@ html[lang="ko"] .hero-frame{width:clamp(300px,44vw,580px);aspect-ratio:16/9;}
 .tile-bespoke p{font-size:.86rem;line-height:1.8;color:var(--muted);max-width:30ch;}
 .tile-bespoke .text-link{margin-top:4px;}
 
+/* v7: Korean signature 4-style classics (07–10) — wide, playable cards on the page */
+.ko-four{margin-top:clamp(64px,8vw,108px);padding-top:clamp(56px,7vw,92px);border-top:1px solid var(--line-soft);}
+.ko-four-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;max-width:760px;margin:0 auto clamp(38px,4.6vw,60px);}
+.ko-four-head h3{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.15;color:var(--text);text-wrap:balance;}
+.ko-four-head h3 em{font-style:italic;font-weight:400;color:var(--champagne);}
+.ko-four-intro{font-size:.9rem;line-height:1.85;color:var(--muted);max-width:56ch;}
+.film-grid--wide{grid-template-columns:repeat(2,1fr);gap:clamp(40px,4.4vw,64px) clamp(24px,3vw,44px);}
+.film-card--wide .film-poster{aspect-ratio:16/9;}
+.film-card--wide .film-desc{max-width:40ch;}
+
 /* Bonus opening (ko) */
 .bonus-wrap{margin-top:clamp(64px,8vw,108px);padding-top:clamp(56px,7vw,92px);border-top:1px solid var(--line-soft);display:flex;justify-content:center;}
 .bonus-card{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(900px,100%);}
@@ -434,7 +444,7 @@ html[lang="ko"] .hero-frame{width:clamp(300px,44vw,580px);aspect-ratio:16/9;}
 .modal-backdrop{position:absolute;inset:0;background:rgba(5,6,8,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
 
 /* Theater */
-.theater-panel{position:relative;width:100%;max-width:1120px;max-height:100%;display:flex;flex-direction:column;gap:14px;}
+.theater-panel{position:relative;width:100%;max-width:1120px;height:100%;max-height:100%;display:flex;flex-direction:column;gap:14px;}
 .theater-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;text-align:start;}
 .theater-meta{font-family:var(--font-eyebrow);font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--champagne);}
 .theater-title{margin-top:8px;font-family:var(--font-display);font-weight:500;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.2;color:var(--text);}
@@ -444,10 +454,11 @@ html[lang="ko"] .hero-frame{width:clamp(300px,44vw,580px);aspect-ratio:16/9;}
 }
 .modal-close:hover{border-color:var(--line-strong);background:rgba(216,180,106,.07);}
 .modal-close svg{width:14px;height:14px;stroke:currentColor;stroke-width:1;}
-.theater-stage{display:flex;justify-content:center;align-items:center;min-height:0;}
-.theater-frame{position:relative;height:min(70vh,740px);aspect-ratio:9/16;max-width:100%;background:#000;border:1px solid var(--line);}
+.theater-stage{display:flex;justify-content:center;align-items:center;min-height:0;flex:1 1 auto;width:100%;overflow:hidden;}
+/* v7: BIG theater — the frame takes almost all of the stage (JS fitTheaterFrame() sets exact px). */
+.theater-frame{position:relative;height:min(84vh,860px);max-height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border:1px solid var(--line);}
 .theater-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;}
-.theater.is-wide .theater-frame{height:auto;width:min(100%,960px);aspect-ratio:16/9;}
+.theater.is-wide .theater-frame{height:auto;width:min(94vw,1180px);max-width:100%;max-height:100%;aspect-ratio:16/9;}
 .theater-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;}
 .theater-note{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);}
 .theater-links{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;}
@@ -484,6 +495,9 @@ html[lang="ko"]{--font-display:'Noto Serif KR','Cormorant Garamond',Georgia,seri
 html[lang="ko"] body{font-weight:400;word-break:keep-all;}
 html[lang="ko"] .lede,html[lang="ko"] .sec-intro,html[lang="ko"] .film-desc,html[lang="ko"] .craft-copy p,html[lang="ko"] .tier-features,html[lang="ko"] .faq-a{word-break:keep-all;}
 html[lang="ko"] .film-meta,html[lang="ko"] .cap-meta,html[lang="ko"] .theater-meta{letter-spacing:.1em;}
+html[lang="ko"] .ko-four-head h3{font-weight:600;line-height:1.28;letter-spacing:-.02em;}
+html[lang="ko"] .ko-four-head h3 em{font-style:normal;font-weight:600;}
+html[lang="ko"] .ko-four-intro{word-break:keep-all;}
 html[lang="ko"] .tier-sub{letter-spacing:-.01em;}
 html[lang="ko"] h1,html[lang="ko"] h2{font-weight:600;line-height:1.24;letter-spacing:-.02em;}
 html[lang="ko"] h1 em,html[lang="ko"] h2 em,html[lang="ko"] h3 em{font-style:normal;font-weight:600;}
@@ -592,9 +606,18 @@ html[lang="ar"] .lang-native{font-family:var(--font-display);}
   .faq-item summary{padding:22px 40px 22px 0;font-size:1.14rem;}
   .faq-a{padding-inline-end:20px;font-size:.88rem;}
   .footer-bottom{flex-direction:column;text-align:center;align-items:center;letter-spacing:.1em;}
-  .theater-frame{height:min(60vh,560px);}
-  .theater-head{align-items:flex-start;}
-  .theater-foot{flex-direction:column;align-items:flex-start;}
+  .modal{padding:6px;}
+  .theater-panel{gap:8px;}
+  .theater-head{align-items:center;gap:10px;}
+  .theater-meta{font-size:.5rem;}
+  .theater-title{margin-top:2px;font-size:1.05rem;line-height:1.25;}
+  .theater .modal-close{width:36px;height:36px;}
+  /* v7: nearly edge-to-edge big vertical theater / full-width 16:9 cinema */
+  .theater-frame{width:min(94vw,calc(80svh * 9 / 16));height:auto;max-height:82svh;aspect-ratio:9/16;border-width:0;}
+  .theater.is-wide .theater-frame{width:96vw;height:auto;max-height:none;aspect-ratio:16/9;}
+  .theater-note{display:none;}
+  .theater-foot{flex-direction:column;align-items:center;text-align:center;gap:0;}
+  .theater-links{justify-content:center;gap:6px 20px;}
   .lang-panel{padding:24px 16px 18px;}
   .lang-panel h3{margin-top:10px;font-size:clamp(1.45rem,5.4vw,1.8rem);}
   .lang-panel .lang-sub{margin-top:8px;font-size:.74rem;line-height:1.6;padding-inline:6px;}
@@ -615,6 +638,7 @@ html[lang="ar"] .lang-native{font-family:var(--font-display);}
 /* Narrow theater panel for vertical films */
 .theater:not(.is-wide) .theater-panel{max-width:640px;}
 .theater:not(.is-wide) .theater-foot{justify-content:center;text-align:center;}
+.theater.is-wide .theater-panel{max-width:1200px;}
 
 /* Short desktop viewports: compress the hero so the flagship fits the first screen */
 @media (min-width:901px) and (max-height:1100px){

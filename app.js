@@ -38,8 +38,16 @@
     f3: { num: '03', en: '1a-nhsMsCPgVkcKMGaQtsOfJy3FBH60f7', ko: '1s4-nxljA9BamtNFCWkTNNfphsH1M3RPC', poster: 'film3.webp', wide: false },
     f4: { num: '04', en: '1z8JBbuCVHW4ri5hpqRJCZznMn9xuGhyF', ko: '1YufbqaSa72l8m2WzwimLlvvHX9bI6INC', poster: 'film4.webp', wide: false },
     f5: { num: '05', en: '1OjLK-TIJD_TZzxu-WRMvg5eXCXYBF8V9', ko: '1IbE_x9y1gPLqA71wPwCLDj2o8kM4T8ie', poster: 'film5.webp', wide: false },
-    f6: { num: '06', en: '1eZJszWqgcsLVOvkTgwcAOX_jxiOlD1d3', ko: '1eZJszWqgcsLVOvkTgwcAOX_jxiOlD1d3', poster: 'film6.webp', wide: true }
+    f6: { num: '06', en: '1eZJszWqgcsLVOvkTgwcAOX_jxiOlD1d3', ko: '1eZJszWqgcsLVOvkTgwcAOX_jxiOlD1d3', poster: 'film6.webp', wide: true },
+    // v7: Korean signature 4-style classics (public Drive folder 1m3H9epvtEjq7lKwzv9nAKFSJUSY9lVhx)
+    f7: { num: '07', en: '12CpZNN-6g0Lg-6TZL4ioAG3mzJjOyoEz', ko: '12CpZNN-6g0Lg-6TZL4ioAG3mzJjOyoEz', poster: 'film7.webp', wide: true },
+    f8: { num: '08', en: '1ozje2t6Yzjt4p1xAkevrUgqwDGjvAlFI', ko: '1ozje2t6Yzjt4p1xAkevrUgqwDGjvAlFI', poster: 'film8.webp', wide: true },
+    f9: { num: '09', en: '18nyasAIBMbeFXaDz3OMu4xBRrLC6edbF', ko: '18nyasAIBMbeFXaDz3OMu4xBRrLC6edbF', poster: 'film9.webp', wide: true },
+    f10: { num: '10', en: '19VWrGnhLd4T-PFO2m8FdGZ_YEKERMXAH', ko: '19VWrGnhLd4T-PFO2m8FdGZ_YEKERMXAH', poster: 'film10.webp', wide: true }
   };
+
+  // v7: the four Korean 4-style classics shown as cards 07–10 on the Korean page only
+  var KO_FOUR = ['f7', 'f8', 'f9', 'f10'];
 
   var state = { lang: 'en', lastFocus: null };
 
@@ -179,16 +187,17 @@
   /* ------------------------------------------------------------------ */
   /* Films                                                               */
   /* ------------------------------------------------------------------ */
-  function buildFilmCard(id, lang, index) {
+  function buildFilmCard(id, lang, index, wide) {
     var film = FILMS[id];
     var item = t('films.items.' + id, lang);
-    var card = el('button', 'film-card reveal');
+    var card = el('button', 'film-card reveal' + (wide ? ' film-card--wide' : ''));
     card.type = 'button';
     card.dataset.film = id;
     card.style.setProperty('--d', (index * 0.07) + 's');
     card.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + item.title);
+    var pw = wide ? 1200 : 720, ph = wide ? 675 : 960;
     card.innerHTML =
-      '<span class="film-poster"><img src="' + film.poster + '" alt="' + escAttr(item.title) + '" loading="lazy" width="720" height="960">' + playIcon() + '</span>' +
+      '<span class="film-poster"><img src="' + film.poster + '" alt="' + escAttr(item.title) + '" loading="lazy" width="' + pw + '" height="' + ph + '">' + playIcon() + '</span>' +
       '<span class="film-num">' + film.num + '</span>' +
       '<span class="film-title">' + escAttr(item.title) + '</span>' +
       '<span class="film-meta">' + escAttr(item.meta) + '</span>' +
@@ -233,6 +242,30 @@
         '<span class="film-watch">' + escAttr(t('films.watch', lang)) + ' <span class="arrow" aria-hidden="true">→</span></span>';
       wrap.appendChild(card);
       bonusMount.appendChild(wrap);
+    }
+
+    // v7: Korean signature 4-style classics (07–10) as playable wide cards on the page
+    var fourMount = $('#fourMount');
+    if (fourMount) {
+      fourMount.innerHTML = '';
+      if (lang === 'ko') {
+        var fourCopy = t('films.styles4', lang) || {};
+        var fourReady = KO_FOUR.every(function (id) { return FILMS[id] && t('films.items.' + id, lang); });
+        if (fourReady) {
+          var four = el('div', 'ko-four');
+          var fourHead = el('header', 'ko-four-head reveal');
+          fourHead.innerHTML =
+            '<p class="eyebrow">' + escAttr(fourCopy.eyebrow || '') + '</p>' +
+            '<h3>' + (fourCopy.titleHtml || '') + '</h3>' +
+            '<span class="rule" aria-hidden="true"></span>' +
+            '<p class="ko-four-intro">' + escAttr(fourCopy.intro || '') + '</p>';
+          four.appendChild(fourHead);
+          var fourGrid = el('div', 'film-grid film-grid--wide');
+          KO_FOUR.forEach(function (id, i) { fourGrid.appendChild(buildFilmCard(id, lang, i, true)); });
+          four.appendChild(fourGrid);
+          fourMount.appendChild(four);
+        }
+      }
     }
 
     // Classics shelf (every language; Korean points at the 4-style character folder)
@@ -443,6 +476,36 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
+  /* ------------------------------------------------------------------ */
+  /* v7: size the theater frame to the largest 9:16 / 16:9 box that fits   */
+  /* the stage, so the film opens as big as the screen allows.             */
+  /* ------------------------------------------------------------------ */
+  function fitTheaterFrame() {
+    if (!theater || theater.hidden) return;
+    var frame = $('#theaterFrame');
+    if (!frame || !frame.parentNode) return;
+    var stage = frame.parentNode;
+    var aw = stage.clientWidth, ah = stage.clientHeight;
+    if (aw < 2 || ah < 2) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    var mobile = vw <= 640;
+    var wide = theater.classList.contains('is-wide');
+    var w, h;
+    if (wide) {
+      var maxW = mobile ? vw * 0.96 : Math.min(vw * 0.94, 1180);
+      w = Math.min(aw, maxW, ah * 16 / 9);
+      h = w * 9 / 16;
+    } else {
+      var w0 = Math.min(aw, mobile ? vw * 0.94 : aw);
+      var maxH = mobile ? vh * 0.82 : Math.min(vh * 0.84, 860);
+      h = Math.min(ah, maxH, w0 * 16 / 9);
+      w = h * 9 / 16;
+    }
+    frame.style.width = Math.max(1, Math.floor(w)) + 'px';
+    frame.style.height = Math.max(1, Math.floor(h)) + 'px';
+  }
+
   function openTheater(id) {
     var film = FILMS[id];
     if (!film) return;
@@ -472,14 +535,27 @@
     state.lastFocus = document.activeElement;
     theater.hidden = false;
     lockScroll();
+    fitTheaterFrame();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(fitTheaterFrame);
     var closeBtn = theater.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus();
   }
 
+  var fitTimer = 0;
+  function onTheaterResize() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitTheaterFrame, 80);
+  }
+  window.addEventListener('resize', onTheaterResize);
+  window.addEventListener('orientationchange', onTheaterResize);
+
   function closeTheater() {
     if (theater.hidden) return;
     theater.hidden = true;
-    $('#theaterFrame').innerHTML = '';
+    var frame = $('#theaterFrame');
+    frame.innerHTML = '';
+    frame.style.width = '';
+    frame.style.height = '';
     lockScroll();
     if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
   }
