@@ -412,10 +412,24 @@
     renderFooter(lang);
     syncLangGrid();
     observeReveals();
+    resetHorizontalScroll();
 
     if (opts.persist !== false) {
       try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
     }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* v6: after a dir flip (ltr <-> rtl) some Android WebViews keep the    */
+  /* old horizontal scroll offset, which scrolls the page out of view.    */
+  /* Pull every scroll origin back to the start.                          */
+  /* ------------------------------------------------------------------ */
+  function resetHorizontalScroll() {
+    try {
+      document.documentElement.scrollLeft = 0;
+      if (document.body) document.body.scrollLeft = 0;
+      if (!window.location.hash) window.scrollTo(0, 0);
+    } catch (e) {}
   }
 
   /* ------------------------------------------------------------------ */
@@ -547,10 +561,27 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
   }
+  var revealTimers = [];
+  function inViewportNow(node) {
+    var r = node.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.bottom > 0 && r.top < vh;
+  }
   function observeReveals() {
     var nodes = $all('.reveal:not(.is-in)');
     if (!revealObserver) { nodes.forEach(function (n) { n.classList.add('is-in'); }); return; }
     nodes.forEach(function (n) { revealObserver.observe(n); });
+    // v6 safety net: right after a dir="rtl" flip, Android Chromium can drop the
+    // IntersectionObserver callbacks, leaving whole sections stuck at opacity:0.
+    // 350ms: show everything already on screen. 1200ms: show everything, no matter what.
+    revealTimers.forEach(function (id) { clearTimeout(id); });
+    revealTimers = [];
+    revealTimers.push(setTimeout(function () {
+      nodes.forEach(function (n) { if (inViewportNow(n)) n.classList.add('is-in'); });
+    }, 350));
+    revealTimers.push(setTimeout(function () {
+      nodes.forEach(function (n) { n.classList.add('is-in'); });
+    }, 1200));
   }
 
   /* ------------------------------------------------------------------ */
@@ -641,6 +672,11 @@
     var det = detectLang();
     setLang(det.lang, { persist: det.persist });
     initDust();
+    // second nudge once the fonts/images have settled (Android dir-flip quirk)
+    window.addEventListener('load', function () {
+      resetHorizontalScroll();
+      $all('.reveal:not(.is-in)').forEach(function (n) { if (inViewportNow(n)) n.classList.add('is-in'); });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
