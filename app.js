@@ -26,7 +26,8 @@
   var LINKS = {
     enFolder: 'https://drive.google.com/drive/folders/1ECgxnN_t7CAYHWYCuEBVrJH5vbcNCjEa',
     koFolder: 'https://drive.google.com/drive/folders/1HoHxWeJ5czDdn5loh8whSBCf_O82SAsQ',
-    classics: 'https://drive.google.com/drive/folders/1Y3uJ5BKLjrb5QjiHg9bgd4vjWZ8pQG7',
+    classics: 'https://drive.google.com/drive/folders/1Y3uJ5BKLjJrb5QjiHg9bgd4vjWZ8pQG7',
+    koClassics: 'https://drive.google.com/drive/folders/1m3H9epvtEjq7lKwzv9nAKFSJUSY9lVhx',
     kakao: 'https://open.kakao.com/o/souqET3i',
     email: 'sge35522@gmail.com'
   };
@@ -234,17 +235,18 @@
       bonusMount.appendChild(wrap);
     }
 
-    // Classics shelf (non-Korean)
+    // Classics shelf (every language; Korean points at the 4-style character folder)
     var classicsMount = $('#classicsMount');
     classicsMount.innerHTML = '';
     var c = t('films.classics', lang);
-    if (lang !== 'ko' && c) {
+    if (c) {
       var shelf = el('div', 'classics-shelf reveal');
+      var shelfHref = lang === 'ko' ? LINKS.koClassics : LINKS.classics;
       shelf.innerHTML =
         '<p class="eyebrow">' + escAttr(t('films.archive', lang)) + '</p>' +
         '<h3>' + escAttr(c.title) + '</h3>' +
         '<p>' + escAttr(c.desc) + '</p>' +
-        '<a class="text-link" href="' + LINKS.classics + '" target="_blank" rel="noopener">' + escAttr(c.cta) + '</a>';
+        '<a class="text-link" href="' + shelfHref + '" target="_blank" rel="noopener">' + escAttr(c.cta) + '</a>';
       classicsMount.appendChild(shelf);
     }
   }
@@ -370,7 +372,8 @@
       b.setAttribute('aria-pressed', l.code === state.lang ? 'true' : 'false');
       var nat = el('span', 'lang-native', l.native);
       nat.setAttribute('dir', 'auto');
-      if (l.code === 'ar') nat.lang = 'ar';
+      nat.lang = l.code;
+      if (l.code === 'ar') nat.classList.add('lang-native--ar');
       b.appendChild(nat);
       b.appendChild(el('span', 'lang-code', l.label));
       grid.appendChild(b);
