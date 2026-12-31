@@ -33,6 +33,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Archive",
       eyebrow: "The Collection",
       titleHtml: "Five ways to say <em>forever.</em>",
       intro: "Five signature concepts, written for the screen and delivered in vertical 9:16 and horizontal 16:9. Use any of them as a save-the-date, a reception tribute or a proposal reveal. Tap a film to watch it in full.",
@@ -149,6 +150,7 @@ window.BARON_I18N = {
       stats: [["05", "대표 웨딩 컨셉"], ["9:16 + 16:9", "예식장 스크린용 마스터"], ["100%", "온라인 진행"]]
     },
     films: {
+      archive: "아카이브",
       eyebrow: "컬렉션",
       titleHtml: "영원을 말하는 <em>다섯 가지 방법.</em>",
       intro: "예식 전 스크린을 위해 쓰인 다섯 가지 컨셉. 모두 세로 9:16과 가로 16:9로 납품됩니다. 필름을 눌러 전체 화면으로 감상하세요.",
@@ -255,7 +257,7 @@ window.BARON_I18N = {
     a11y: { skip: "本文へスキップ", play: "フィルムを再生", close: "閉じる", langOpen: "言語を変更" },
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
-      eyebrow: "Cinematic Wedding Story Films · 100% Online",
+      eyebrow: "シネマティック・ウェディングフィルム · 100% オンライン",
       titleHtml: "ふたりの愛を、<br><em>一本の映画に。</em>",
       lede: "アニメーションのセーブ・ザ・デート、レセプション・トリビュート、プロポーズ・リビール——15〜40秒のシネマティック・ストーリーを、打ち合わせなしで演出・音楽・語りまで仕上げます。",
       ctaPlay: "ショーリールを見る",
@@ -264,7 +266,7 @@ window.BARON_I18N = {
       stats: [["05", "シグネチャーコンセプト"], ["9:16 + 16:9", "あらゆるスクリーンへ"], ["100%", "オンライン対応"]]
     },
     formats: {
-      eyebrow: "The Formats",
+      eyebrow: "三つの場面",
       titleHtml: "一本の映画、<em>三つの瞬間。</em>",
       intro: "世界のカップルは、Baron Cinemaのストーリーフィルムを三つの場面で使っています。",
       items: [
@@ -274,7 +276,8 @@ window.BARON_I18N = {
       ]
     },
     films: {
-      eyebrow: "The Collection",
+      archive: "アーカイブ",
+      eyebrow: "コレクション",
       titleHtml: "永遠を伝える、<em>5つの方法。</em>",
       intro: "スクリーンのために書かれた5つのコンセプト。縦9:16・横16:9でお届けし、セーブ・ザ・デートにも、レセプション・トリビュートにも、プロポーズ・リビールにも使えます。タップして全画面でご覧ください。",
       watch: "フィルムを見る",
@@ -291,7 +294,7 @@ window.BARON_I18N = {
       bespoke: { title: "あなたの物語に、あなたのコンセプトを。", desc: "5つの中からどれが合うか迷ったら。思い出をひとつ教えてください。オーダーメイドのコンセプトをご提案します。", cta: "相談を始める" }
     },
     craft: {
-      eyebrow: "The Craft",
+      eyebrow: "こだわり",
       titleHtml: "スライドショーではなく、<br><em>映画のように。</em>",
       p1: "ウェディングフィルムは、写真に音楽をのせた映像ではなく、長く残る物語の最初のワンシーンであるべきです。Baron Cinemaは、ふたりの物語からいちばん誠実な瞬間をひとつ選び、構図・テンポ・音楽・声まで短編映画のように演出します。",
       p2: "すべてのやり取りはオンラインで完結します。お写真、お名前、日付、出会いのエピソードを数行送っていただければ、あとは私たちにお任せください。",
@@ -303,7 +306,7 @@ window.BARON_I18N = {
       ]
     },
     process: {
-      eyebrow: "Process",
+      eyebrow: "プロセス",
       titleHtml: "思い出から、<em>マスターへ。</em>",
       steps: [
         ["01", "ストーリー", "お名前、日付、そして今でも笑ってしまう瞬間をひとつ教えてください。"],
@@ -314,7 +317,7 @@ window.BARON_I18N = {
       note: "標準5営業日 · 優先3営業日 · 特急72時間 — お支払い前に日程を確認"
     },
     pricing: {
-      eyebrow: "Pricing · Planners & Studios",
+      eyebrow: "料金 · プランナー & スタジオ",
       titleHtml: "ホワイトラベル。<br><em>ウォーターマークなし。</em>",
       intro: "ウェディングプランナー、ビデオグラファー、プロポーズスタジオ向けの明確な1本ごとの料金。すべて貴社ブランドの下に納品され、スクリーンにすぐ使えます。",
       tiers: [
@@ -325,7 +328,7 @@ window.BARON_I18N = {
       note: "1本あたりUSD。標準5営業日 · 優先3日 · 特急72時間。ホワイトラベル（貴社名義・ウォーターマークなし）。リピート特典と紹介謝礼あり。"
     },
     partners: {
-      eyebrow: "For Partners",
+      eyebrow: "パートナー",
       titleHtml: "プランナー、ビデオグラファー、<em>プロポーズスタジオのために。</em>",
       p: "制作ラインを増やさずに、パッケージへ映画品質のストーリーフィルムを。私たちが貴社ブランドでホワイトラベル制作し、お客様との関係は貴社に残ります。",
       points: [
@@ -337,7 +340,7 @@ window.BARON_I18N = {
       cta: "パートナーの相談を始める"
     },
     faq: {
-      eyebrow: "Questions",
+      eyebrow: "質問",
       titleHtml: "撮影開始の前に、<em>知りたいこと。</em>",
       items: [
         ["対面や通話は必要ですか？", "いいえ。打ち合わせ、確認、納品まで、すべてメールやメッセージでオンライン完結します。"],
@@ -348,7 +351,7 @@ window.BARON_I18N = {
       ]
     },
     contact: {
-      eyebrow: "Inquiry",
+      eyebrow: "お問い合わせ",
       titleHtml: "さあ、<em>カメラを回しましょう。</em>",
       p: "挙式日、ふたりの物語、ご希望のフィルムをお知らせください。空き状況と明確なお見積もりをご返信します。",
       emailLabel: "メール",
@@ -400,6 +403,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Archivo",
       eyebrow: "La colección",
       titleHtml: "Cinco maneras de decir <em>para siempre.</em>",
       intro: "Cinco conceptos insignia, escritos para la pantalla y entregados en vertical 9:16 y horizontal 16:9. Usa cualquiera como save-the-date, homenaje de recepción o revelación de propuesta. Toca una película para verla completa.",
@@ -526,6 +530,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Archives",
       eyebrow: "La collection",
       titleHtml: "Cinq façons de dire <em>pour toujours.</em>",
       intro: "Cinq concepts signature, écrits pour l’écran et livrés en vertical 9:16 et horizontal 16:9. Utilisez-les comme save-the-date, hommage de réception ou révélation de demande. Touchez un film pour le voir en entier.",
@@ -652,6 +657,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Archiv",
       eyebrow: "Die Kollektion",
       titleHtml: "Fünf Arten, <em>Für immer</em> zu sagen.",
       intro: "Fünf Signature-Konzepte, für die Leinwand geschrieben und in 9:16 vertikal sowie 16:9 horizontal geliefert. Nutzen Sie sie als Save-the-Date, Empfangs-Tribut oder Antrags-Reveal. Tippen Sie auf einen Film, um ihn in voller Länge zu sehen.",
@@ -778,6 +784,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Archivio",
       eyebrow: "La collezione",
       titleHtml: "Cinque modi per dire <em>per sempre.</em>",
       intro: "Cinque concept firmati, scritti per lo schermo e consegnati in verticale 9:16 e orizzontale 16:9. Usali come save-the-date, tributo per il ricevimento o reveal della proposta. Tocca un film per vederlo per intero.",
@@ -904,6 +911,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Arquivo",
       eyebrow: "A coleção",
       titleHtml: "Cinco formas de dizer <em>para sempre.</em>",
       intro: "Cinco conceitos autorais, escritos para a tela e entregues em vertical 9:16 e horizontal 16:9. Use qualquer um como save-the-date, tributo de recepção ou revelação de pedido. Toque em um filme para assistir na íntegra.",
@@ -1030,6 +1038,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "الأرشيف",
       eyebrow: "المجموعة",
       titleHtml: "خمس طرق لقول <em>إلى الأبد.</em>",
       intro: "خمسة مفاهيم مميزة، كُتبت للشاشة وتُسلَّم بصيغة عمودية 9:16 وأفقية 16:9. استخدم أيًّا منها كـ Save-the-Date، أو تكريم للحفل، أو كشف لمفاجأة الطلب. اضغط على أي فيلم لمشاهدته كاملًا.",
@@ -1156,6 +1165,7 @@ window.BARON_I18N = {
       ]
     },
     films: {
+      archive: "Lưu trữ",
       eyebrow: "Bộ sưu tập",
       titleHtml: "Năm cách nói <em>mãi mãi.</em>",
       intro: "Năm ý tưởng đặc trưng, viết cho màn hình và giao ở dạng dọc 9:16 lẫn ngang 16:9. Dùng bất kỳ ý tưởng nào làm Save-the-Date, phim tri ân tiệc cưới hoặc màn hé lộ lời cầu hôn. Chạm vào phim để xem toàn bộ.",

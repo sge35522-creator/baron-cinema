@@ -241,7 +241,7 @@
     if (lang !== 'ko' && c) {
       var shelf = el('div', 'classics-shelf reveal');
       shelf.innerHTML =
-        '<p class="eyebrow">Archive</p>' +
+        '<p class="eyebrow">' + escAttr(t('films.archive', lang)) + '</p>' +
         '<h3>' + escAttr(c.title) + '</h3>' +
         '<p>' + escAttr(c.desc) + '</p>' +
         '<a class="text-link" href="' + LINKS.classics + '" target="_blank" rel="noopener">' + escAttr(c.cta) + '</a>';
