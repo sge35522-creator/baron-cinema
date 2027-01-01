@@ -9,7 +9,7 @@ A single-page, ten-language portfolio and invitation-style inquiry site for **Ba
 - **Design (v8 · Maison Ivory):** warm ivory / ecru paper `#F6F2EA` · `#EFE9DD`, espresso ink `#181614`, warm stone `#6B6258`,
   muted champagne bronze `#8C7355`, hairline rules `rgba(24,22,20,.12)`, 3% paper grain. Only the film theater goes dark (`#0D0C0B`).
   Ultra-light header (wordmark · Menu · Language), full-bleed editorial hero with slow drift, asymmetric magazine film chapters,
-  and a double-hairline wedding-invitation inquiry card. Berths: zero phone numbers.
+  and a double-hairline wedding-invitation inquiry card. Zero phone numbers anywhere on the site.
 - **Type (Google Fonts + Pretendard CDN, $0):** Cormorant Garamond (display, italic accents) + Jost (wide-tracked labels) for Latin scripts;
   Gowun Batang + Pretendard for 한국어; Shippori Mincho for 日本語; Amiri for العربية.
 - **Films:** one signature feature (01), asymmetric editorial rows (02–05), the Korean page adds the 24-second Golden Curtain opening (06)
