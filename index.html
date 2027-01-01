@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Baron Cinema — Animated Save-the-Dates, Reception Tribute Films &amp; Proposal Reveals</title>
   <meta name="description" content="Baron Cinema creates animated Save-the-Date films, reception tribute films and proposal reveal trailers — 15–40 second cinematic stories, 9:16 + 16:9, 100% online.">
-  <meta name="theme-color" content="#0A0B0E">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#F6F2EA">
+  <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Baron Cinema — Bespoke Wedding Films">
   <meta property="og:description" content="Animated save-the-dates, reception tribute films and proposal reveals — cinematic wedding stories, made online.">
@@ -17,105 +17,120 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- v8: luxury editorial type — Cormorant Garamond + Jost (Latin), Gowun Batang + Pretendard (KO), Shippori Mincho (JA), Amiri (AR) -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Jost:wght@200;300;400;500&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
   <link rel="preload" as="image" href="film1.webp">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="skip" href="#films" data-i18n="a11y.skip">Skip to content</a>
 
-  <!-- ============================== NAV ============================== -->
+  <!-- ============================== HEADER (wordmark · Menu · Language) ============================== -->
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#hero" aria-label="Baron Cinema — home">
         <span class="brand-word">BARON CINEMA</span>
         <span class="brand-sub" data-i18n="brand.sub">Bespoke Wedding Films</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#craft" data-i18n="nav.craft">The Craft</a>
-        <a href="#films" data-i18n="nav.films">Films</a>
-        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-        <a href="#partners" data-i18n="nav.partners">Partners</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      </nav>
       <div class="nav-actions">
-        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="dialog" aria-controls="langModal">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.6 4.5 5.9 4.5 9.5s-1.5 6.9-4.5 9.5c-3-2.6-4.5-5.9-4.5-9.5S9 5.1 12 2.5Z"/></svg>
-          <span id="langCode">EN</span>
-          <svg class="chev" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+        <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="menuOverlay">
+          <span class="menu-btn__label" data-i18n="menu.label">Menu</span>
+          <span class="menu-btn__lines" aria-hidden="true"><i></i><i></i></span>
         </button>
-        <a class="nav-cta" href="#contact" data-i18n="nav.inquire">Inquire</a>
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="dialog" aria-controls="langModal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.6 4.5 5.9 4.5 9.5s-1.5 6.9-4.5 9.5c-3-2.6-4.5-5.9-4.5-9.5S9 5.1 12 2.5Z"/></svg>
+          <span id="langCode">EN</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ============================== HERO ============================== -->
-    <section class="hero" id="hero">
-      <canvas id="dust" aria-hidden="true"></canvas>
-      <div class="hero-inner container">
-        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
-        <h1 class="hero-title" data-i18n-html="hero.titleHtml"></h1>
-        <p class="lede" data-i18n="hero.lede"></p>
-        <div class="hero-actions">
-          <button class="btn btn--gold" id="heroPlay" type="button">
-            <span class="btn-play__mark" aria-hidden="true"></span>
-            <span data-i18n="hero.ctaPlay"></span>
-          </button>
-          <a class="btn" href="#contact" data-i18n="hero.ctaInquire"></a>
-        </div>
-        <figure class="hero-figure">
-          <button class="hero-frame" id="heroFrame" type="button">
-            <img id="heroPoster" src="film1.webp" width="720" height="960" alt="">
-            <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0v14l12-7z"/></svg></span>
-          </button>
-          <figcaption class="hero-caption">
-            <span class="cap-top" data-i18n="hero.nowShowing"></span>
-            <span class="cap-title" id="heroCaptionTitle"></span>
-            <span class="cap-meta" id="heroCaptionMeta"></span>
-          </figcaption>
-        </figure>
-        <dl class="hero-stats" id="heroStats"></dl>
+  <!-- ============================== MENU OVERLAY ============================== -->
+  <div class="menu-overlay" id="menuOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="menu-panel">
+      <div class="menu-head">
+        <span class="brand-word">BARON CINEMA</span>
+        <button class="modal-close" type="button" data-close="menu" aria-label="Close">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+        </button>
       </div>
-      <span class="hero-scroll" aria-hidden="true"></span>
+      <nav class="menu-nav" id="menuNav" aria-label="Primary">
+        <span class="sr-only" id="menuTitle" data-i18n="menu.label">Menu</span>
+        <a class="menu-link" style="--i:0" href="#films"><span class="menu-num">01</span><span class="menu-name" data-i18n="nav.films"></span></a>
+        <a class="menu-link" style="--i:1" href="#craft"><span class="menu-num">02</span><span class="menu-name" data-i18n="nav.craft"></span></a>
+        <a class="menu-link" style="--i:2" href="#pricing"><span class="menu-num">03</span><span class="menu-name" data-i18n="nav.pricing"></span></a>
+        <a class="menu-link" style="--i:3" href="#partners"><span class="menu-num">04</span><span class="menu-name" data-i18n="nav.partners"></span></a>
+        <a class="menu-link" style="--i:4" href="#faq"><span class="menu-num">05</span><span class="menu-name" data-i18n="nav.faq"></span></a>
+        <a class="menu-link" style="--i:5" href="#contact"><span class="menu-num">06</span><span class="menu-name" data-i18n="nav.inquire"></span></a>
+      </nav>
+      <div class="menu-foot">
+        <a href="mailto:sge35522@gmail.com">sge35522@gmail.com</a>
+        <span data-i18n="footer.place"></span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================== HERO — full-bleed editorial frame ============================== -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img id="heroPoster" src="film1.webp" width="720" height="960" alt="">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <p class="hero-now">
+          <span id="heroNow"></span>
+          <span class="hero-now__sep" aria-hidden="true"></span>
+          <span id="heroNowTitle"></span>
+        </p>
+        <h1 class="hero-title" data-i18n-html="hero.titleHtml"></h1>
+        <button class="hero-watch" id="heroPlay" type="button">
+          <span class="hero-watch__row"><span class="hero-watch__tri" aria-hidden="true"></span><span data-i18n="hero.watch"></span></span>
+          <span class="hero-watch__line" aria-hidden="true"></span>
+        </button>
+      </div>
     </section>
 
     <!-- ============================== FORMATS (non-Korean) ============================== -->
-    <section class="formats section-dark" id="formats">
+    <section class="formats section" id="formats">
       <div class="container">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="formats.eyebrow"></p>
           <h2 data-i18n-html="formats.titleHtml"></h2>
-          <span class="rule"></span>
+          <span class="rule" aria-hidden="true"></span>
           <p class="sec-intro" data-i18n="formats.intro"></p>
         </header>
         <ol class="format-grid" id="formatGrid"></ol>
       </div>
     </section>
 
-    <!-- ============================== FILMS ============================== -->
-    <section class="films section-dark" id="films">
+    <!-- ============================== FILMS — editorial chapters ============================== -->
+    <section class="films section section--alt" id="films">
       <div class="container">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="films.eyebrow"></p>
           <h2 data-i18n-html="films.titleHtml"></h2>
-          <span class="rule"></span>
+          <span class="rule" aria-hidden="true"></span>
           <p class="sec-intro" data-i18n="films.intro"></p>
         </header>
-        <div class="film-grid" id="filmGrid"></div>
+        <div id="filmFeature"></div>
+        <div id="filmRows" class="film-rows"></div>
         <div id="bonusMount"></div>
         <div id="fourMount"></div>
+        <div id="bespokeMount"></div>
         <div id="classicsMount"></div>
       </div>
     </section>
 
     <!-- ============================== CRAFT ============================== -->
-    <section class="craft section-light" id="craft">
+    <section class="craft section" id="craft">
       <div class="container">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="craft.eyebrow"></p>
           <h2 data-i18n-html="craft.titleHtml"></h2>
-          <span class="rule"></span>
+          <span class="rule" aria-hidden="true"></span>
         </header>
         <div class="craft-copy reveal">
           <p data-i18n="craft.p1"></p>
@@ -132,12 +147,12 @@
     </section>
 
     <!-- ============================== PRICING ============================== -->
-    <section class="pricing section-dark" id="pricing">
+    <section class="pricing section section--alt" id="pricing">
       <div class="container">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="pricing.eyebrow"></p>
           <h2 data-i18n-html="pricing.titleHtml"></h2>
-          <span class="rule"></span>
+          <span class="rule" aria-hidden="true"></span>
           <p class="sec-intro" data-i18n="pricing.intro"></p>
         </header>
         <div class="tiers reveal" id="tiers"></div>
@@ -146,47 +161,51 @@
     </section>
 
     <!-- ============================== PARTNERS ============================== -->
-    <section class="partners section-light section-light--alt" id="partners">
+    <section class="partners section" id="partners">
       <div class="container">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="partners.eyebrow"></p>
           <h2 data-i18n-html="partners.titleHtml"></h2>
-          <span class="rule"></span>
+          <span class="rule" aria-hidden="true"></span>
         </header>
         <p class="partners-lead reveal" data-i18n="partners.p"></p>
         <dl class="partner-points reveal" id="partnerPoints"></dl>
         <div class="partners-cta reveal">
-          <a class="btn btn--ink" href="#contact" data-i18n="partners.cta"></a>
+          <a class="btn" href="#contact" data-i18n="partners.cta"></a>
         </div>
       </div>
     </section>
 
     <!-- ============================== FAQ ============================== -->
-    <section class="faq section-light" id="faq">
+    <section class="faq section section--alt" id="faq">
       <div class="container">
         <header class="sec-head reveal">
           <p class="eyebrow" data-i18n="faq.eyebrow"></p>
           <h2 data-i18n-html="faq.titleHtml"></h2>
-          <span class="rule"></span>
+          <span class="rule" aria-hidden="true"></span>
         </header>
         <div class="faq-list reveal" id="faqList"></div>
       </div>
     </section>
 
-    <!-- ============================== CONTACT ============================== -->
-    <section class="contact section-dark" id="contact">
+    <!-- ============================== INVITATION — private inquiry card ============================== -->
+    <section class="invite" id="contact">
       <div class="container">
-        <p class="eyebrow reveal" data-i18n="contact.eyebrow"></p>
-        <h2 class="reveal" data-i18n-html="contact.titleHtml"></h2>
-        <p class="sec-intro reveal" data-i18n="contact.p"></p>
-        <div class="contact-actions reveal">
-          <a class="btn btn--gold" id="contactPrimary" href="mailto:sge35522@gmail.com"></a>
-          <a class="btn" id="contactSecondary" href="#films"></a>
+        <div class="invite-card reveal">
+          <p class="eyebrow invite-eyebrow" data-i18n="invite.eyebrow"></p>
+          <p class="invite-mark" aria-hidden="true">B · C</p>
+          <h2 class="invite-title" data-i18n-html="invite.titleHtml"></h2>
+          <p class="invite-p" data-i18n="invite.p"></p>
+          <span class="invite-rule" aria-hidden="true"></span>
+          <p class="invite-label" data-i18n="contact.emailLabel"></p>
+          <a class="invite-email" id="inviteEmail" href="mailto:sge35522@gmail.com">sge35522@gmail.com</a>
+          <div class="invite-actions">
+            <a class="btn" id="inviteMail" href="mailto:sge35522@gmail.com"></a>
+            <button class="btn" id="inviteCopy" type="button"></button>
+          </div>
+          <p class="invite-note" data-i18n="invite.note"></p>
+          <a class="invite-kakao text-link" id="inviteKakao" href="https://open.kakao.com/o/souqET3i" target="_blank" rel="noopener" data-i18n="invite.kakao"></a>
         </div>
-        <p class="contact-email reveal">
-          <span data-i18n="contact.emailLabel"></span>
-          <a href="mailto:sge35522@gmail.com">sge35522@gmail.com</a>
-        </p>
       </div>
     </section>
   </main>
@@ -219,12 +238,12 @@
       <div class="footer-bottom">
         <span data-i18n="footer.copyright"></span>
         <span data-i18n="footer.place"></span>
-        <button type="button" id="footLang" class="text-link" style="border-bottom:0;padding-bottom:0;color:#B5B0A5;letter-spacing:inherit;text-transform:none;"><span data-i18n="footer.pref"></span> · <span id="footLangName">English</span></button>
+        <button type="button" id="footLang" class="foot-lang"><span data-i18n="footer.pref"></span> · <span id="footLangName">English</span></button>
       </div>
     </div>
   </footer>
 
-  <!-- ============================== THEATER MODAL ============================== -->
+  <!-- ============================== THEATER MODAL (dark cinema) ============================== -->
   <div class="modal theater" id="theater" hidden role="dialog" aria-modal="true" aria-labelledby="theaterTitle">
     <div class="modal-backdrop" data-close="theater"></div>
     <div class="theater-panel">
@@ -266,7 +285,7 @@
 
   <div class="grain" aria-hidden="true"></div>
 
-  <script src="i18n.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="i18n.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

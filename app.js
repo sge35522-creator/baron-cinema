@@ -1,7 +1,8 @@
 /* ==========================================================================
-   BARON CINEMA — app.js
-   Language switching (10 languages, RTL aware), film theater, language modal,
-   reveal animations, champagne dust canvas.
+   BARON CINEMA — app.js (v8 · Maison Ivory editorial)
+   Language switching (10 languages, RTL aware), full-bleed hero, editorial
+   film chapters, menu sheet, invitation copy-email, theater modal, language
+   modal, reveal animations.
    ========================================================================== */
 (function () {
   'use strict';
@@ -46,10 +47,10 @@
     f10: { num: '10', en: '19VWrGnhLd4T-PFO2m8FdGZ_YEKERMXAH', ko: '19VWrGnhLd4T-PFO2m8FdGZ_YEKERMXAH', poster: 'film10.webp', wide: true }
   };
 
-  // v7: the four Korean 4-style classics shown as cards 07–10 on the Korean page only
+  // v7: the four Korean 4-style classics shown as chapters 07–10 on the Korean page only
   var KO_FOUR = ['f7', 'f8', 'f9', 'f10'];
 
-  var state = { lang: 'en', lastFocus: null };
+  var state = { lang: 'en', lastFocus: null, copyTimer: 0 };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -122,15 +123,15 @@
     if (md) md.setAttribute('content', d.meta.desc);
     var langBtn = $('#langBtn');
     if (langBtn) langBtn.setAttribute('aria-label', t('a11y.langOpen', lang));
-    var heroFrame = $('#heroFrame');
-    if (heroFrame) heroFrame.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + t('films.items.f1.title', lang));
+    var menuBtn = $('#menuBtn');
+    if (menuBtn) menuBtn.setAttribute('aria-label', (t('menu.label', lang) || 'Menu'));
     $all('.modal-close').forEach(function (b) { b.setAttribute('aria-label', t('a11y.close', lang)); });
   }
 
   /* ------------------------------------------------------------------ */
-  /* Hero                                                                */
+  /* Hero — full-bleed editorial frame (flagship film 01 for every lang) */
   /* ------------------------------------------------------------------ */
-  function heroFlagship(lang) { return lang === 'ko' ? 'f6' : 'f1'; }
+  function heroFlagship() { return 'f1'; }
 
   function renderHero(lang) {
     var id = heroFlagship(lang);
@@ -141,27 +142,11 @@
     img.alt = item.title || '';
     img.setAttribute('width', film.wide ? '1200' : '720');
     img.setAttribute('height', film.wide ? '675' : '960');
-    $('#heroCaptionTitle').textContent = item.title || '';
-    $('#heroCaptionMeta').textContent = item.meta || '';
-    var frame = $('#heroFrame');
-    frame.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + (item.title || ''));
-    frame.dataset.film = id;
+    $('#heroNow').textContent = t('hero.nowShowing', lang) || '';
+    $('#heroNowTitle').textContent = item.title || '';
     var play = $('#heroPlay');
     play.dataset.film = id;
-    if (lang === 'ko' && !document.querySelector('link[data-hero-preload]')) {
-      var l = document.createElement('link');
-      l.rel = 'preload'; l.as = 'image'; l.href = film.poster; l.setAttribute('data-hero-preload', '');
-      document.head.appendChild(l);
-    }
-    var stats = $('#heroStats');
-    stats.innerHTML = '';
-    var arr = t('hero.stats', lang) || [];
-    arr.forEach(function (row) {
-      var wrap = el('div');
-      wrap.appendChild(el('dt', '', row[0]));
-      wrap.appendChild(el('dd', '', row[1]));
-      stats.appendChild(wrap);
-    });
+    play.setAttribute('aria-label', (t('a11y.play', lang) || 'Play film') + ' — ' + (item.title || ''));
   }
 
   /* ------------------------------------------------------------------ */
@@ -185,19 +170,68 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Films                                                               */
+  /* Films — editorial chapters (feature → asymmetric rows → chapters)    */
   /* ------------------------------------------------------------------ */
-  function buildFilmCard(id, lang, index, wide) {
+  function filmBody(id, lang) {
     var film = FILMS[id];
     var item = t('films.items.' + id, lang);
-    var card = el('button', 'film-card reveal' + (wide ? ' film-card--wide' : ''));
+    return {
+      num: film.num,
+      title: item.title,
+      meta: item.meta,
+      desc: item.desc
+    };
+  }
+
+  function buildFilmFeature(id, lang) {
+    var film = FILMS[id];
+    var b = filmBody(id, lang);
+    var btn = el('button', 'film-feature reveal');
+    btn.type = 'button';
+    btn.dataset.film = id;
+    btn.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + b.title);
+    btn.innerHTML =
+      '<span class="film-feature__frame"><img src="' + film.poster + '" alt="' + escAttr(b.title) + '" width="720" height="960">' + playIcon() + '</span>' +
+      '<span class="film-feature__body">' +
+        '<span class="film-num">' + b.num + '</span>' +
+        '<span class="film-title">' + escAttr(b.title) + '</span>' +
+        '<span class="film-meta">' + escAttr(b.meta) + '</span>' +
+        '<span class="film-desc">' + escAttr(b.desc) + '</span>' +
+        '<span class="film-watch">' + escAttr(t('films.watch', lang)) + ' <span class="arrow" aria-hidden="true">→</span></span>' +
+      '</span>';
+    return btn;
+  }
+
+  function buildFilmRow(id, lang, index, flip) {
+    var film = FILMS[id];
+    var b = filmBody(id, lang);
+    var btn = el('button', 'film-row reveal' + (flip ? ' film-row--flip' : ''));
+    btn.type = 'button';
+    btn.dataset.film = id;
+    btn.style.setProperty('--d', (index * 0.04) + 's');
+    btn.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + b.title);
+    btn.innerHTML =
+      '<span class="film-row__media"><img src="' + film.poster + '" alt="' + escAttr(b.title) + '" loading="lazy" width="720" height="960">' + playIcon() + '</span>' +
+      '<span class="film-row__body">' +
+        '<span class="film-num">' + b.num + '</span>' +
+        '<span class="film-title">' + escAttr(b.title) + '</span>' +
+        '<span class="film-meta">' + escAttr(b.meta) + '</span>' +
+        '<span class="film-desc">' + escAttr(b.desc) + '</span>' +
+        '<span class="film-watch">' + escAttr(t('films.watch', lang)) + ' <span class="arrow" aria-hidden="true">→</span></span>' +
+      '</span>';
+    return btn;
+  }
+
+  function buildWideCard(id, lang, index) {
+    var film = FILMS[id];
+    var item = t('films.items.' + id, lang);
+    var card = el('button', 'film-card reveal');
     card.type = 'button';
     card.dataset.film = id;
     card.style.setProperty('--d', (index * 0.07) + 's');
     card.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + item.title);
-    var pw = wide ? 1200 : 720, ph = wide ? 675 : 960;
     card.innerHTML =
-      '<span class="film-poster"><img src="' + film.poster + '" alt="' + escAttr(item.title) + '" loading="lazy" width="' + pw + '" height="' + ph + '">' + playIcon() + '</span>' +
+      '<span class="film-card__poster"><img src="' + film.poster + '" alt="' + escAttr(item.title) + '" loading="lazy" width="1200" height="675">' + playIcon() + '</span>' +
       '<span class="film-num">' + film.num + '</span>' +
       '<span class="film-title">' + escAttr(item.title) + '</span>' +
       '<span class="film-meta">' + escAttr(item.meta) + '</span>' +
@@ -207,24 +241,19 @@
   }
 
   function renderFilms(lang) {
-    var grid = $('#filmGrid');
-    grid.innerHTML = '';
-    var ids = ['f1', 'f2', 'f3', 'f4', 'f5'];
-    ids.forEach(function (id, i) { grid.appendChild(buildFilmCard(id, lang, i)); });
+    // 1) Signature feature — film 01, a large editorial frame
+    var featureMount = $('#filmFeature');
+    featureMount.innerHTML = '';
+    featureMount.appendChild(buildFilmFeature('f1', lang));
 
-    // Bespoke tile
-    var b = t('films.bespoke', lang);
-    var tile = el('a', 'tile-bespoke reveal');
-    tile.href = '#contact';
-    tile.style.setProperty('--d', (ids.length * 0.07) + 's');
-    tile.innerHTML =
-      '<span class="num">✦</span>' +
-      '<h3>' + escAttr(b.title) + '</h3>' +
-      '<p>' + escAttr(b.desc) + '</p>' +
-      '<span class="text-link">' + escAttr(b.cta) + ' <span class="arrow" aria-hidden="true">→</span></span>';
-    grid.appendChild(tile);
+    // 2) Asymmetric two-column editorial rows — 02 · 03 · 04 · 05
+    var rows = $('#filmRows');
+    rows.innerHTML = '';
+    ['f2', 'f3', 'f4', 'f5'].forEach(function (id, i) {
+      rows.appendChild(buildFilmRow(id, lang, i, i % 2 === 1));
+    });
 
-    // Bonus opening (Korean only)
+    // 3) Bonus opening (Korean only) — 06
     var bonusMount = $('#bonusMount');
     bonusMount.innerHTML = '';
     if (lang === 'ko' && t('films.items.f6', lang)) {
@@ -244,7 +273,7 @@
       bonusMount.appendChild(wrap);
     }
 
-    // v7: Korean signature 4-style classics (07–10) as playable wide cards on the page
+    // 4) Korean signature 4-style classics (07–10) — magazine chapter
     var fourMount = $('#fourMount');
     if (fourMount) {
       fourMount.innerHTML = '';
@@ -260,15 +289,31 @@
             '<span class="rule" aria-hidden="true"></span>' +
             '<p class="ko-four-intro">' + escAttr(fourCopy.intro || '') + '</p>';
           four.appendChild(fourHead);
-          var fourGrid = el('div', 'film-grid film-grid--wide');
-          KO_FOUR.forEach(function (id, i) { fourGrid.appendChild(buildFilmCard(id, lang, i, true)); });
+          var fourGrid = el('div', 'film-grid--wide');
+          KO_FOUR.forEach(function (id, i) { fourGrid.appendChild(buildWideCard(id, lang, i)); });
           four.appendChild(fourGrid);
           fourMount.appendChild(four);
         }
       }
     }
 
-    // Classics shelf (every language; Korean points at the 4-style character folder)
+    // 5) Bespoke closing note
+    var bespokeMount = $('#bespokeMount');
+    bespokeMount.innerHTML = '';
+    var b = t('films.bespoke', lang);
+    if (b) {
+      var bes = el('a', 'bespoke reveal');
+      bes.href = '#contact';
+      bes.innerHTML =
+        '<span class="bespoke__copy">' +
+          '<h3>' + escAttr(b.title) + '</h3>' +
+          '<p>' + escAttr(b.desc) + '</p>' +
+        '</span>' +
+        '<span class="text-link">' + escAttr(b.cta) + ' <span class="arrow" aria-hidden="true">→</span></span>';
+      bespokeMount.appendChild(bes);
+    }
+
+    // 6) Classics archive shelf (every language; Korean points at the 4-style folder)
     var classicsMount = $('#classicsMount');
     classicsMount.innerHTML = '';
     var c = t('films.classics', lang);
@@ -357,7 +402,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Contact · footer                                                    */
+  /* Invitation (private inquiry card) · footer                          */
   /* ------------------------------------------------------------------ */
   function mailtoFor(lang, extra) {
     var subject = t('contact.subject', lang) || 'Baron Cinema';
@@ -366,19 +411,46 @@
   }
 
   function renderContact(lang) {
-    var c = t('contact', lang);
-    var p = $('#contactPrimary');
-    var s = $('#contactSecondary');
-    if (lang === 'ko') {
-      p.href = LINKS.kakao; p.target = '_blank'; p.rel = 'noopener';
-      p.textContent = c.primary;
-      s.href = mailtoFor(lang); s.removeAttribute('target'); s.removeAttribute('rel');
-      s.textContent = c.secondary;
+    var href = mailtoFor(lang);
+    var mail = $('#inviteMail');
+    var copy = $('#inviteCopy');
+    var email = $('#inviteEmail');
+    if (mail) { mail.href = href; mail.textContent = t('invite.mail', lang) || t('contact.primary', lang) || 'Email'; }
+    if (copy) { copy.textContent = t('invite.copy', lang) || 'Copy email'; }
+    if (email) { email.href = href; email.textContent = LINKS.email; }
+    var kakao = $('#inviteKakao');
+    if (kakao) kakao.hidden = lang !== 'ko';
+  }
+
+  function copyEmail() {
+    var value = LINKS.email;
+    var btn = $('#inviteCopy');
+    function done() {
+      if (!btn) return;
+      btn.textContent = t('invite.copied', state.lang) || 'Copied';
+      clearTimeout(state.copyTimer);
+      state.copyTimer = setTimeout(function () {
+        if (btn) btn.textContent = t('invite.copy', state.lang) || 'Copy email';
+      }, 1800);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, fallback);
     } else {
-      p.href = mailtoFor(lang); p.removeAttribute('target'); p.removeAttribute('rel');
-      p.textContent = c.primary;
-      s.href = LINKS.enFolder; s.target = '_blank'; s.rel = 'noopener';
-      s.textContent = c.secondary;
+      fallback();
     }
   }
 
@@ -455,7 +527,6 @@
   /* ------------------------------------------------------------------ */
   /* v6: after a dir flip (ltr <-> rtl) some Android WebViews keep the    */
   /* old horizontal scroll offset, which scrolls the page out of view.    */
-  /* Pull every scroll origin back to the start.                          */
   /* ------------------------------------------------------------------ */
   function resetHorizontalScroll() {
     try {
@@ -466,20 +537,18 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Modals                                                              */
+  /* Modals: theater · language · menu                                   */
   /* ------------------------------------------------------------------ */
   var theater = $('#theater');
   var langModal = $('#langModal');
+  var menuOverlay = $('#menuOverlay');
 
   function lockScroll() {
-    var open = !theater.hidden || !langModal.hidden;
+    var open = !theater.hidden || !langModal.hidden || !menuOverlay.hidden;
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  /* ------------------------------------------------------------------ */
-  /* v7: size the theater frame to the largest 9:16 / 16:9 box that fits   */
-  /* the stage, so the film opens as big as the screen allows.             */
-  /* ------------------------------------------------------------------ */
+  /* v7: size the theater frame to the largest 9:16 / 16:9 box that fits the stage. */
   function fitTheaterFrame() {
     if (!theater || theater.hidden) return;
     var frame = $('#theaterFrame');
@@ -574,6 +643,21 @@
     if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
   }
 
+  function openMenu() {
+    if (!menuOverlay.hidden) return;
+    state.lastFocus = document.activeElement;
+    menuOverlay.hidden = false;
+    lockScroll();
+    var first = menuOverlay.querySelector('.menu-link');
+    if (first) first.focus();
+  }
+  function closeMenu(restoreFocus) {
+    if (menuOverlay.hidden) return;
+    menuOverlay.hidden = true;
+    lockScroll();
+    if (restoreFocus !== false && state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
+  }
+
   document.addEventListener('click', function (e) {
     var filmEl = e.target.closest('[data-film]');
     if (filmEl && !e.target.closest('.modal')) { openTheater(filmEl.dataset.film); return; }
@@ -583,8 +667,12 @@
       var which = closeEl.getAttribute('data-close');
       if (which === 'theater') closeTheater();
       if (which === 'langModal') closeLangModal();
+      if (which === 'menu') closeMenu();
       return;
     }
+
+    var menuLink = e.target.closest('.menu-link');
+    if (menuLink) { closeMenu(false); return; }
 
     var langOpt = e.target.closest('.lang-opt');
     if (langOpt) {
@@ -592,13 +680,20 @@
       closeLangModal();
       return;
     }
+
+    if (e.target.closest('#inviteCopy')) {
+      copyEmail();
+      return;
+    }
   });
 
   document.addEventListener('keydown', function (e) {
-    var openModal = !theater.hidden ? theater : (!langModal.hidden ? langModal : null);
+    var openModal = !theater.hidden ? theater : (!langModal.hidden ? langModal : (!menuOverlay.hidden ? menuOverlay : null));
     if (!openModal) return;
     if (e.key === 'Escape') {
-      if (openModal === theater) closeTheater(); else closeLangModal();
+      if (openModal === theater) closeTheater();
+      else if (openModal === langModal) closeLangModal();
+      else closeMenu();
       return;
     }
     if (e.key === 'Tab') {
@@ -613,12 +708,13 @@
 
   $('#langBtn').addEventListener('click', openLangModal);
   $('#footLang').addEventListener('click', openLangModal);
+  $('#menuBtn').addEventListener('click', openMenu);
 
   /* ------------------------------------------------------------------ */
-  /* Nav stuck state                                                     */
+  /* Nav stuck state — transparent over hero, ivory paper after scroll   */
   /* ------------------------------------------------------------------ */
   var nav = $('#nav');
-  function onScroll() { nav.classList.toggle('is-stuck', window.scrollY > 24); }
+  function onScroll() { nav.classList.toggle('is-stuck', window.scrollY > 36); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -649,7 +745,6 @@
     nodes.forEach(function (n) { revealObserver.observe(n); });
     // v6 safety net: right after a dir="rtl" flip, Android Chromium can drop the
     // IntersectionObserver callbacks, leaving whole sections stuck at opacity:0.
-    // 350ms: show everything already on screen. 1200ms: show everything, no matter what.
     revealTimers.forEach(function (id) { clearTimeout(id); });
     revealTimers = [];
     revealTimers.push(setTimeout(function () {
@@ -661,93 +756,12 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Champagne dust canvas (hero)                                        */
-  /* ------------------------------------------------------------------ */
-  function initDust() {
-    var canvas = $('#dust');
-    if (!canvas || !canvas.getContext || reduceMotion) return;
-    var ctx = canvas.getContext('2d');
-    var hero = $('#hero');
-    var particles = [];
-    var w = 0, h = 0, dpr = 1, running = false, raf = 0, visible = true;
-
-    function resize() {
-      var rect = hero.getBoundingClientRect();
-      w = rect.width; h = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
-    }
-    function seed() {
-      var count = Math.max(26, Math.min(70, Math.round((w * h) / 30000)));
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 0.5 + Math.random() * 1.5,
-          vy: 0.05 + Math.random() * 0.16,
-          vx: (Math.random() - 0.5) * 0.08,
-          a: 0.05 + Math.random() * 0.22,
-          ph: Math.random() * Math.PI * 2,
-          sp: 0.004 + Math.random() * 0.008
-        });
-      }
-    }
-    function frame() {
-      if (!running) return;
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.y -= p.vy; p.x += p.vx; p.ph += p.sp;
-        if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
-        if (p.x < -6) p.x = w + 6;
-        if (p.x > w + 6) p.x = -6;
-        var alpha = p.a * (0.65 + 0.35 * Math.sin(p.ph));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(216,180,106,' + alpha.toFixed(3) + ')';
-        ctx.fill();
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    function start() {
-      if (running || !visible || document.hidden) return;
-      running = true; raf = requestAnimationFrame(frame);
-    }
-    function stop() {
-      running = false; cancelAnimationFrame(raf);
-    }
-    resize();
-    start();
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { resize(); }, 160);
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) start(); else stop();
-      }, { threshold: 0 }).observe(hero);
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else start();
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Init                                                                */
   /* ------------------------------------------------------------------ */
   function init() {
     buildLangGrid();
     var det = detectLang();
     setLang(det.lang, { persist: det.persist });
-    initDust();
     // second nudge once the fonts/images have settled (Android dir-flip quirk)
     window.addEventListener('load', function () {
       resetHorizontalScroll();

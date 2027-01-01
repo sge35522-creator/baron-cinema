@@ -15,9 +15,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Cinematic Wedding Story Films · 100% Online",
-      titleHtml: "Your love story,<br><em>made into a film.</em>",
+      titleHtml: "Your love story, <em>made into a film.</em>",
       lede: "Animated Save-the-Dates, reception tribute films and proposal reveals — 15–40 second cinematic stories, directed, scored and voiced, delivered without a single meeting.",
       ctaPlay: "Play the showreel",
+      watch: "Watch the film",
       ctaInquire: "Commission a film",
       nowShowing: "Now showing · 01",
       stats: [["05", "signature concepts"], ["9:16 + 16:9", "master for every screen"], ["100%", "online, worldwide"]]
@@ -127,6 +128,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. All films and concepts are original works.",
       place: "Seoul · Online worldwide"
     },
+    menu: { label: "Menu" },
+    invite: {
+      eyebrow: "Private Inquiry · Bespoke Commissions",
+      titleHtml: "An invitation to <em>begin.</em>",
+      p: "Tell us your date, your story and the film you have in mind. Every letter is answered personally, with availability and a clear quote.",
+      mail: "Write to us",
+      copy: "Copy email",
+      copied: "Copied",
+      note: "100% online · Worldwide",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "Close", openDrive: "Open in Google Drive ↗", inquire: "Inquire about this film", loading: "Loading film…", note: "Streaming from Google Drive." },
     langModal: { title: "Choose your language", sub: "Ten languages. The same films, the same story.", close: "Close" }
   },
@@ -142,11 +154,12 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Premium Wedding Films · 100% Online",
-      titleHtml: "당신의 사랑을,<br><em>한 편의 영화로.</em>",
+      titleHtml: "당신의 사랑을, <em>한 편의 영화로.</em>",
       lede: "예식장 스크린을 위한 25–40초 시네마틱 스토리, 총 10편. 황금 커튼이 열리는 24초 오프닝부터 수채화·유럽 동화·팝업북 클래식까지 — 대면 미팅 없이 연출·음악·보이스까지 배런 시네마가 완성합니다.",
       ctaPlay: "쇼릴 재생하기",
+      watch: "필름 보기",
       ctaInquire: "제작 문의하기",
-      nowShowing: "지금 상영 중 · 06",
+      nowShowing: "지금 상영 중 · 01",
       stats: [["10", "웨딩 필름"], ["9:16 + 16:9", "예식장 스크린용 마스터"], ["100%", "온라인 진행"]]
     },
     films: {
@@ -249,6 +262,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. 모든 필름과 컨셉은 자체 제작물입니다.",
       place: "서울 · 전 세계 온라인"
     },
+    menu: { label: "메뉴" },
+    invite: {
+      eyebrow: "프라이빗 문의 · 비스포크 커미션",
+      titleHtml: "이야기의 첫 장을, <em>청합니다.</em>",
+      p: "예식 날짜와 두 분의 이야기, 생각 중이신 필름을 적어 보내주세요. 한 통 한 통 직접 답장드리며, 가능한 일정과 명확한 견적을 안내드립니다.",
+      mail: "메일 보내기",
+      copy: "이메일 복사",
+      copied: "복사되었습니다",
+      note: "100% 온라인 · 전 세계 어디서나",
+      kakao: "카카오톡 1:1 오픈채팅"
+    },
     modal: { close: "닫기", openDrive: "Google Drive에서 열기 ↗", inquire: "이 필름 문의하기", loading: "필름을 불러오는 중…", note: "Google Drive에서 스트리밍됩니다." },
     langModal: { title: "언어를 선택하세요", sub: "열 개 언어, 같은 필름과 같은 이야기.", close: "닫기" }
   },
@@ -264,9 +288,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "シネマティック・ウェディングフィルム · 100% オンライン",
-      titleHtml: "ふたりの愛を、<br><em>一本の映画に。</em>",
+      titleHtml: "ふたりの愛を、<em>一本の映画に。</em>",
       lede: "アニメーションのセーブ・ザ・デート、レセプション・トリビュート、プロポーズ・リビール——15〜40秒のシネマティック・ストーリーを、打ち合わせなしで演出・音楽・語りまで仕上げます。",
       ctaPlay: "ショーリールを見る",
+      watch: "フィルムを見る",
       ctaInquire: "制作を相談する",
       nowShowing: "上映中 · 01",
       stats: [["05", "シグネチャーコンセプト"], ["9:16 + 16:9", "あらゆるスクリーンへ"], ["100%", "オンライン対応"]]
@@ -376,6 +401,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. すべてのフィルムとコンセプトはオリジナル作品です。",
       place: "ソウル · 世界どこでもオンライン"
     },
+    menu: { label: "メニュー" },
+    invite: {
+      eyebrow: "プライベートなお問い合わせ · オーダーメイド制作",
+      titleHtml: "物語の最初のページを、<em>ご一緒に。</em>",
+      p: "挙式日、ふたりの物語、ご希望のフィルムを書き添えてお送りください。一封一封、責任をもってお返事し、空き状況と明確なお見積もりをご案内します。",
+      mail: "メールを送る",
+      copy: "メールをコピー",
+      copied: "コピーしました",
+      note: "100% オンライン · 世界どこでも",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "閉じる", openDrive: "Google Driveで開く ↗", inquire: "このフィルムについて相談", loading: "フィルムを読み込み中…", note: "Google Driveからストリーミング再生します。" },
     langModal: { title: "言語を選択", sub: "10言語、同じフィルムと同じ物語。", close: "閉じる" }
   },
@@ -391,9 +427,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Películas de boda cinematográficas · 100 % en línea",
-      titleHtml: "Tu historia de amor,<br><em>hecha película.</em>",
+      titleHtml: "Tu historia de amor, <em>hecha película.</em>",
       lede: "Save-the-dates animados, películas homenaje para la recepción y revelaciones de propuesta: historias cinematográficas de 15–40 segundos, dirigidas, con música y voz, sin una sola reunión.",
       ctaPlay: "Ver el showreel",
+      watch: "Ver la película",
       ctaInquire: "Encargar una película",
       nowShowing: "En cartelera · 01",
       stats: [["05", "conceptos insignia"], ["9:16 + 16:9", "master para cada pantalla"], ["100 %", "en línea, en todo el mundo"]]
@@ -503,6 +540,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. Todas las películas y conceptos son obras originales.",
       place: "Seúl · En línea en todo el mundo"
     },
+    menu: { label: "Menú" },
+    invite: {
+      eyebrow: "Consulta privada · Encargos a medida",
+      titleHtml: "Una invitación a <em>empezar.</em>",
+      p: "Cuéntanos la fecha, vuestra historia y la película que tienes en mente. Respondemos cada carta en persona, con disponibilidad y un presupuesto claro.",
+      mail: "Escríbenos",
+      copy: "Copiar correo",
+      copied: "Copiado",
+      note: "100 % en línea · Todo el mundo",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "Cerrar", openDrive: "Abrir en Google Drive ↗", inquire: "Consultar por esta película", loading: "Cargando película…", note: "Se transmite desde Google Drive." },
     langModal: { title: "Elige tu idioma", sub: "Diez idiomas. Las mismas películas, la misma historia.", close: "Cerrar" }
   },
@@ -518,9 +566,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Films de mariage cinématographiques · 100 % en ligne",
-      titleHtml: "Votre histoire d’amour,<br><em>portée à l’écran.</em>",
+      titleHtml: "Votre histoire d’amour, <em>portée à l’écran.</em>",
       lede: "Save-the-dates animés, films hommage pour la réception et révélations de demande — des histoires cinématographiques de 15 à 40 secondes, réalisées, composées et narrées sans un seul rendez-vous.",
       ctaPlay: "Voir le showreel",
+      watch: "Voir le film",
       ctaInquire: "Commander un film",
       nowShowing: "À l’affiche · 01",
       stats: [["05", "concepts signature"], ["9:16 + 16:9", "master pour chaque écran"], ["100 %", "en ligne, partout"]]
@@ -630,6 +679,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. Tous les films et concepts sont des œuvres originales.",
       place: "Séoul · En ligne partout dans le monde"
     },
+    menu: { label: "Menu" },
+    invite: {
+      eyebrow: "Demande privée · Créations sur mesure",
+      titleHtml: "Une invitation à <em>commencer.</em>",
+      p: "Dites-nous votre date, votre histoire et le film que vous imaginez. Chaque lettre reçoit une réponse personnelle, avec disponibilités et devis clair.",
+      mail: "Nous écrire",
+      copy: "Copier l’e-mail",
+      copied: "Copié",
+      note: "100 % en ligne · Partout dans le monde",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "Fermer", openDrive: "Ouvrir dans Google Drive ↗", inquire: "Demander ce film", loading: "Chargement du film…", note: "Diffusé depuis Google Drive." },
     langModal: { title: "Choisissez votre langue", sub: "Dix langues. Les mêmes films, la même histoire.", close: "Fermer" }
   },
@@ -645,9 +705,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Filmische Hochzeitsgeschichten · 100 % online",
-      titleHtml: "Ihre Liebesgeschichte,<br><em>zum Film gemacht.</em>",
+      titleHtml: "Ihre Liebesgeschichte, <em>zum Film gemacht.</em>",
       lede: "Animierte Save-the-Dates, Empfangs-Tributfilme und Antrags-Reveals – filmische Geschichten von 15–40 Sekunden, mit Regie, Musik und Stimme, ganz ohne ein einziges Treffen.",
       ctaPlay: "Showreel ansehen",
+      watch: "Film ansehen",
       ctaInquire: "Film anfragen",
       nowShowing: "Jetzt im Programm · 01",
       stats: [["05", "Signature-Konzepte"], ["9:16 + 16:9", "Master für jeden Bildschirm"], ["100 %", "online, weltweit"]]
@@ -757,6 +818,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. Alle Filme und Konzepte sind eigene Werke.",
       place: "Seoul · Online weltweit"
     },
+    menu: { label: "Menü" },
+    invite: {
+      eyebrow: "Private Anfrage · Maßanfertigungen",
+      titleHtml: "Eine Einladung zum <em>Anfang.</em>",
+      p: "Nennen Sie uns Ihr Datum, Ihre Geschichte und den Film, der Ihnen vorschwebt. Jede Nachricht wird persönlich beantwortet – mit Verfügbarkeit und klarem Angebot.",
+      mail: "Schreiben Sie uns",
+      copy: "E-Mail kopieren",
+      copied: "Kopiert",
+      note: "100 % online · Weltweit",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "Schließen", openDrive: "In Google Drive öffnen ↗", inquire: "Diesen Film anfragen", loading: "Film wird geladen …", note: "Wird über Google Drive gestreamt." },
     langModal: { title: "Sprache wählen", sub: "Zehn Sprachen. Dieselben Filme, dieselbe Geschichte.", close: "Schließen" }
   },
@@ -772,9 +844,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Film di matrimonio cinematografici · 100% online",
-      titleHtml: "La vostra storia d’amore,<br><em>diventata un film.</em>",
+      titleHtml: "La vostra storia d’amore, <em>diventata un film.</em>",
       lede: "Save-the-date animati, film tributo per il ricevimento e reveal della proposta: storie cinematografiche di 15–40 secondi, con regia, musica e voce, senza un solo incontro.",
       ctaPlay: "Guarda lo showreel",
+      watch: "Guarda il film",
       ctaInquire: "Richiedi un film",
       nowShowing: "In programmazione · 01",
       stats: [["05", "concept firmati"], ["9:16 + 16:9", "master per ogni schermo"], ["100%", "online, in tutto il mondo"]]
@@ -884,6 +957,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. Tutti i film e i concept sono opere originali.",
       place: "Seoul · Online in tutto il mondo"
     },
+    menu: { label: "Menu" },
+    invite: {
+      eyebrow: "Richiesta privata · Creazioni su misura",
+      titleHtml: "Un invito a <em>cominciare.</em>",
+      p: "Raccontateci la data, la vostra storia e il film che avete in mente. Ogni lettera riceve una risposta personale, con disponibilità e un preventivo chiaro.",
+      mail: "Scrivici",
+      copy: "Copia e-mail",
+      copied: "Copiato",
+      note: "100% online · In tutto il mondo",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "Chiudi", openDrive: "Apri in Google Drive ↗", inquire: "Richiedi questo film", loading: "Caricamento del film…", note: "In streaming da Google Drive." },
     langModal: { title: "Scegli la lingua", sub: "Dieci lingue. Gli stessi film, la stessa storia.", close: "Chiudi" }
   },
@@ -899,9 +983,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Filmes de casamento cinematográficos · 100% online",
-      titleHtml: "Sua história de amor,<br><em>transformada em filme.</em>",
+      titleHtml: "Sua história de amor, <em>transformada em filme.</em>",
       lede: "Save-the-dates animados, filmes tributo para a recepção e revelações de pedido — histórias cinematográficas de 15 a 40 segundos, dirigidas, com trilha e voz, sem uma única reunião.",
       ctaPlay: "Assistir ao showreel",
+      watch: "Assistir ao filme",
       ctaInquire: "Encomendar um filme",
       nowShowing: "Em cartaz · 01",
       stats: [["05", "conceitos autorais"], ["9:16 + 16:9", "master para cada tela"], ["100%", "online, no mundo todo"]]
@@ -1011,6 +1096,17 @@ window.BARON_I18N = {
       copyright: "© 2027 Baron Cinema. Todos os filmes e conceitos são obras originais.",
       place: "Seul · Online no mundo todo"
     },
+    menu: { label: "Menu" },
+    invite: {
+      eyebrow: "Consulta privada · Encomendas sob medida",
+      titleHtml: "Um convite para <em>começar.</em>",
+      p: "Conte-nos a data, a sua história e o filme que tem em mente. Cada mensagem recebe resposta pessoal, com disponibilidade e um orçamento claro.",
+      mail: "Fale conosco",
+      copy: "Copiar e-mail",
+      copied: "Copiado",
+      note: "100% online · Todo o mundo",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "Fechar", openDrive: "Abrir no Google Drive ↗", inquire: "Consultar sobre este filme", loading: "Carregando filme…", note: "Transmitido pelo Google Drive." },
     langModal: { title: "Escolha o idioma", sub: "Dez idiomas. Os mesmos filmes, a mesma história.", close: "Fechar" }
   },
@@ -1026,9 +1122,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "أفلام زفاف سينمائية · 100% عبر الإنترنت",
-      titleHtml: "قصة حبكما،<br><em>تتحوّل إلى فيلم.</em>",
+      titleHtml: "قصة حبكما، <em>تتحوّل إلى فيلم.</em>",
       lede: "Save-the-Dates متحركة، وأفلام تكريم للحفل، وكشوف مفاجآت الطلب — قصص سينمائية من 15 إلى 40 ثانية، بإخراج وموسيقى وصوت، من دون أي لقاء شخصي.",
       ctaPlay: "شاهد العرض",
+      watch: "شاهد الفيلم",
       ctaInquire: "اطلب فيلمًا",
       nowShowing: "يُعرض الآن · 01",
       stats: [["05", "مفاهيم مميزة"], ["9:16 + 16:9", "نسخة لكل شاشة"], ["100%", "عبر الإنترنت، حول العالم"]]
@@ -1138,6 +1235,17 @@ window.BARON_I18N = {
       copyright: "© 2027 بارون سينما. جميع الأفلام والمفاهيم أعمال أصلية.",
       place: "سيول · عبر الإنترنت حول العالم"
     },
+    menu: { label: "القائمة" },
+    invite: {
+      eyebrow: "استفسار خاص · أعمال مُصمّمة خصيصاً",
+      titleHtml: "دعوةٌ <em>لنبدأ.</em>",
+      p: "أخبرانا بالتاريخ وحكايتكما والفيلم الذي تفكران فيه. نُجيب كل رسالة بشخصيّتها، مع توافر المواعيد وعرض سعر واضح.",
+      mail: "راسلنا",
+      copy: "انسخ البريد",
+      copied: "تم النسخ",
+      note: "100% عبر الإنترنت · حول العالم",
+      kakao: "KakaoTalk 1:1"
+    },
     modal: { close: "إغلاق", openDrive: "افتح في Google Drive ↗", inquire: "استفسر عن هذا الفيلم", loading: "جارٍ تحميل الفيلم…", note: "يُبث عبر Google Drive." },
     langModal: { title: "اختر اللغة", sub: "عشر لغات. الأفلام نفسها، والحكاية نفسها.", close: "إغلاق" }
   },
@@ -1153,9 +1261,10 @@ window.BARON_I18N = {
     brand: { sub: "Bespoke Wedding Films" },
     hero: {
       eyebrow: "Phim cưới điện ảnh · 100% trực tuyến",
-      titleHtml: "Chuyện tình của bạn,<br><em>thành một bộ phim.</em>",
+      titleHtml: "Chuyện tình của bạn, <em>thành một bộ phim.</em>",
       lede: "Save-the-Date động, phim tri ân tiệc cưới và màn hé lộ lời cầu hôn — câu chuyện điện ảnh 15–40 giây, có đạo diễn, nhạc và giọng kể, không cần một cuộc hẹn nào.",
       ctaPlay: "Xem showreel",
+      watch: "Xem phim",
       ctaInquire: "Đặt làm phim",
       nowShowing: "Đang chiếu · 01",
       stats: [["05", "ý tưởng đặc trưng"], ["9:16 + 16:9", "bản master cho mọi màn hình"], ["100%", "trực tuyến, toàn cầu"]]
@@ -1264,6 +1373,17 @@ window.BARON_I18N = {
       pref: "Ngôn ngữ",
       copyright: "© 2027 Baron Cinema. Mọi bộ phim và ý tưởng đều là tác phẩm nguyên bản.",
       place: "Seoul · Trực tuyến toàn cầu"
+    },
+    menu: { label: "Trình đơn" },
+    invite: {
+      eyebrow: "Yêu cầu riêng · Thiết kế theo yêu cầu",
+      titleHtml: "Lời mời <em>bắt đầu.</em>",
+      p: "Hãy cho chúng tôi biết ngày cưới, câu chuyện của hai bạn và bộ phim bạn đang nghĩ tới. Mỗi lá thư đều được hồi đáp riêng, kèm lịch trống và báo giá rõ ràng.",
+      mail: "Gửi email",
+      copy: "Sao chép email",
+      copied: "Đã sao chép",
+      note: "100% trực tuyến · Toàn cầu",
+      kakao: "KakaoTalk 1:1"
     },
     modal: { close: "Đóng", openDrive: "Mở trong Google Drive ↗", inquire: "Tư vấn về phim này", loading: "Đang tải phim…", note: "Phát trực tuyến từ Google Drive." },
     langModal: { title: "Chọn ngôn ngữ", sub: "Mười ngôn ngữ. Cùng những bộ phim, cùng một câu chuyện.", close: "Đóng" }
