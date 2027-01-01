@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sge35522-creator.github.io/baron-cinema/sitemap.xml
