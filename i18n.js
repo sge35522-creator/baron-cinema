@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BARON CINEMA — i18n dictionary (10 languages; no zh, no ru) · v9
+   BARON CINEMA — i18n dictionary (10 languages; no zh, no ru) · v9.2
    en · ko · ja · es · fr · de · it · pt · ar · vi
    10 approved films (01–10): f1 f2 f3 f4 f6 f7 f8 f9 f10 f11
    ========================================================================== */
@@ -328,10 +328,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Close",
-      "openDrive": "Open in Google Drive ↗",
+      "openDrive": "Download 1080p on Google Drive ↗",
       "inquire": "Inquire about this film",
       "loading": "Loading film…",
-      "note": "Streaming from Google Drive."
+      "note": "Plays right here in HD. Full 1080p master on Google Drive."
     },
     "langModal": {
       "title": "Choose your language",
@@ -364,7 +364,7 @@ window.BARON_I18N = {
     "hero": {
       "eyebrow": "Premium Wedding Films · 100% Online",
       "titleHtml": "당신의 사랑을, <em>한 편의 영화로.</em>",
-      "lede": "예식장 스크린을 위한 25–40초 시네마틱 스토리, 총 10편. 황금 커튼이 열리는 24초 오프닝부터 수채화·유럽 동화·팝업북 클래식까지 — 대면 미팅 없이 연출·음악·보이스까지 배런 시네마가 완성합니다.",
+      "lede": "예식장 스크린을 위한 23–38초 시네마틱 스토리, 총 10편. 황금 커튼이 열리는 24초 오프닝부터 할리우드 에디토리얼, 시네마틱 실사, 수채화 2D, 3D 동화 시네마, 청춘 2D 로맨스까지 — 대면 미팅 없이 연출·음악·보이스까지 배런 시네마가 완성합니다.",
       "ctaPlay": "쇼릴 재생하기",
       "watch": "필름 보기",
       "ctaInquire": "제작 문의하기",
@@ -449,7 +449,7 @@ window.BARON_I18N = {
       },
       "classics": {
         "title": "클래식 아카이브",
-        "desc": "이전 시즌의 클래식 4화풍을 원본 파일로 모아 둔 아카이브 폴더입니다. 예식장 스크린에 바로 쓰실 수 있도록 내려받아 사용하세요.",
+        "desc": "이전 시즌의 클래식 4화풍을 원본 파일로 모아 둔 아카이브 폴더입니다. 위 10편이 현재 시그니처 컬렉션이며, 이 폴더는 지난 시즌 자료를 내려받기 위한 보관용입니다.",
         "cta": "아카이브 폴더 열기 ↗"
       },
       "wide": {
@@ -641,10 +641,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "닫기",
-      "openDrive": "Google Drive에서 열기 ↗",
+      "openDrive": "Google Drive에서 1080p 원본 받기 ↗",
       "inquire": "이 필름 문의하기",
       "loading": "필름을 불러오는 중…",
-      "note": "Google Drive에서 스트리밍됩니다."
+      "note": "이 페이지에서 바로 재생됩니다. 1080p 원본은 Google Drive에서 받을 수 있습니다."
     },
     "langModal": {
       "title": "언어를 선택하세요",
@@ -976,10 +976,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "閉じる",
-      "openDrive": "Google Driveで開く ↗",
+      "openDrive": "Google Driveで1080p原本をダウンロード ↗",
       "inquire": "このフィルムについて相談",
       "loading": "フィルムを読み込み中…",
-      "note": "Google Driveからストリーミング再生します。"
+      "note": "このページでそのまま再生されます。1080pのオリジナルはGoogle Driveでダウンロードできます。"
     },
     "langModal": {
       "title": "言語を選択",
@@ -1311,10 +1311,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Cerrar",
-      "openDrive": "Abrir en Google Drive ↗",
+      "openDrive": "Descargar 1080p en Google Drive ↗",
       "inquire": "Consultar por esta película",
       "loading": "Cargando película…",
-      "note": "Se transmite desde Google Drive."
+      "note": "Se reproduce aquí mismo en HD. El máster 1080p completo está en Google Drive."
     },
     "langModal": {
       "title": "Elige tu idioma",
@@ -1646,10 +1646,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Fermer",
-      "openDrive": "Ouvrir dans Google Drive ↗",
+      "openDrive": "Télécharger le 1080p sur Google Drive ↗",
       "inquire": "Demander ce film",
       "loading": "Chargement du film…",
-      "note": "Diffusé depuis Google Drive."
+      "note": "Lecture directe ici en HD. Le master 1080p complet est sur Google Drive."
     },
     "langModal": {
       "title": "Choisissez votre langue",
@@ -1981,10 +1981,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Schließen",
-      "openDrive": "In Google Drive öffnen ↗",
+      "openDrive": "1080p auf Google Drive herunterladen ↗",
       "inquire": "Diesen Film anfragen",
       "loading": "Film wird geladen …",
-      "note": "Wird über Google Drive gestreamt."
+      "note": "Spielt direkt hier in HD. Der vollständige 1080p-Master liegt auf Google Drive."
     },
     "langModal": {
       "title": "Sprache wählen",
@@ -2316,10 +2316,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Chiudi",
-      "openDrive": "Apri in Google Drive ↗",
+      "openDrive": "Scarica il 1080p su Google Drive ↗",
       "inquire": "Richiedi questo film",
       "loading": "Caricamento del film…",
-      "note": "In streaming da Google Drive."
+      "note": "Riproduce qui in HD. Il master 1080p completo è su Google Drive."
     },
     "langModal": {
       "title": "Scegli la lingua",
@@ -2651,10 +2651,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Fechar",
-      "openDrive": "Abrir no Google Drive ↗",
+      "openDrive": "Baixar 1080p no Google Drive ↗",
       "inquire": "Consultar sobre este filme",
       "loading": "Carregando filme…",
-      "note": "Transmitido pelo Google Drive."
+      "note": "Reproduz aqui mesmo em HD. O master 1080p completo está no Google Drive."
     },
     "langModal": {
       "title": "Escolha o idioma",
@@ -2986,10 +2986,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "إغلاق",
-      "openDrive": "افتح في Google Drive ↗",
+      "openDrive": "تنزيل نسخة 1080p من Google Drive ↗",
       "inquire": "استفسر عن هذا الفيلم",
       "loading": "جارٍ تحميل الفيلم…",
-      "note": "يُبث عبر Google Drive."
+      "note": "يُشغَّل هنا مباشرة بجودة HD. النسخة الأصلية 1080p كاملة على Google Drive."
     },
     "langModal": {
       "title": "اختر اللغة",
@@ -3321,10 +3321,10 @@ window.BARON_I18N = {
     },
     "modal": {
       "close": "Đóng",
-      "openDrive": "Mở trong Google Drive ↗",
+      "openDrive": "Tải bản 1080p trên Google Drive ↗",
       "inquire": "Tư vấn về phim này",
       "loading": "Đang tải phim…",
-      "note": "Phát trực tuyến từ Google Drive."
+      "note": "Phát ngay tại đây ở chất lượng HD. Bản gốc 1080p đầy đủ có trên Google Drive."
     },
     "langModal": {
       "title": "Chọn ngôn ngữ",

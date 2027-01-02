@@ -9,6 +9,10 @@
 
   var I18N = window.BARON_I18N || {};
   var STORE_KEY = 'baron-cinema-lang';
+  // v9.2: cache-busting query for every asset reference (mobile browsers drop stale v8/v9 cache)
+  var VERSION = '9.2';
+  function posterSrc(film) { return film.poster + '?v=' + VERSION; }
+  function videoSrc(film) { return film.video + '?v=' + VERSION; }
 
   var LANGUAGES = [
     { code: 'en', native: 'English', label: 'EN' },
@@ -37,17 +41,19 @@
 
   // v9 — the 10 approved films (Drive folder 1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb).
   // Every master already ends with the 2.0 s 'BARON CINEMA v4' endcard. No subtitle track — one ID for every language.
+  // v9.2: every film also has a local fast-start H.264 MP4 (videos/filmNN.mp4, 720p, ≤8 MB)
+  // so the theater modal plays natively with <video> — no Google Drive iframe on tap.
   var FILMS = {
-    f1:  { num: '01', en: '10Sqf8AN9chHB_M4lBF7KLXhmkGGp-fq3', ko: '10Sqf8AN9chHB_M4lBF7KLXhmkGGp-fq3', poster: 'film1.webp',  wide: false }, // Hollywood Luxury Editorial (9:16)
-    f2:  { num: '02', en: '16Xt67o1arU6xVnkfFHWeolW5nuF15L5n', ko: '16Xt67o1arU6xVnkfFHWeolW5nuF15L5n', poster: 'film2.webp',  wide: false }, // “One Year Ago Today…” Diary (9:16)
-    f3:  { num: '03', en: '1tw2ZwTw7KZzp5SmL_rn2-c_r1DFdGWlp', ko: '1tw2ZwTw7KZzp5SmL_rn2-c_r1DFdGWlp', poster: 'film3.webp',  wide: false }, // Lyric Love Story (9:16)
-    f4:  { num: '04', en: '1wTKFFjSLot0NoXExl03chjCSVFQZ9KWW', ko: '1wTKFFjSLot0NoXExl03chjCSVFQZ9KWW', poster: 'film4.webp',  wide: false }, // First Look & Vows (9:16)
-    f6:  { num: '05', en: '1FZwPBvh6uWmR4lmVjwu6dULWkqq1Ec1s', ko: '1FZwPBvh6uWmR4lmVjwu6dULWkqq1Ec1s', poster: 'film5.webp',  wide: true },  // Golden Curtain Overture (16:9)
-    f7:  { num: '06', en: '1pI50H0tgpum7s0zshOZkaihS5577KpfO', ko: '1pI50H0tgpum7s0zshOZkaihS5577KpfO', poster: 'film6.webp',  wide: true },  // Cinematic Live-Action Film (16:9)
-    f8:  { num: '07', en: '1KhwwHky04D0BCVzjSCZscUU8v_2n3tmA', ko: '1KhwwHky04D0BCVzjSCZscUU8v_2n3tmA', poster: 'film7.webp',  wide: true },  // Watercolor 2D Film (16:9)
-    f9:  { num: '08', en: '1pkORvLiW_ZfWAYKb3LC2CT8WMxnGHcYF', ko: '1pkORvLiW_ZfWAYKb3LC2CT8WMxnGHcYF', poster: 'film8.webp',  wide: true },  // 3D Fairytale Film (16:9)
-    f10: { num: '09', en: '1-OjPY7gs66ANQ9XRVG_Brz0sk6ZvSWrl', ko: '1-OjPY7gs66ANQ9XRVG_Brz0sk6ZvSWrl', poster: 'film9.webp',  wide: true },  // Youth 2D Romance Anime (16:9)
-    f11: { num: '10', en: '1yXKqcHQnyIYioNqKzXWYMsH4kOW2Zo4u', ko: '1yXKqcHQnyIYioNqKzXWYMsH4kOW2Zo4u', poster: 'film10.webp', wide: true }   // Golden Hour Rooftop Dance (16:9)
+    f1:  { num: '01', en: '10Sqf8AN9chHB_M4lBF7KLXhmkGGp-fq3', ko: '10Sqf8AN9chHB_M4lBF7KLXhmkGGp-fq3', poster: 'film1.webp',  video: 'videos/film01.mp4', wide: false }, // Hollywood Luxury Editorial (9:16)
+    f2:  { num: '02', en: '16Xt67o1arU6xVnkfFHWeolW5nuF15L5n', ko: '16Xt67o1arU6xVnkfFHWeolW5nuF15L5n', poster: 'film2.webp',  video: 'videos/film02.mp4', wide: false }, // “One Year Ago Today…” Diary (9:16)
+    f3:  { num: '03', en: '1tw2ZwTw7KZzp5SmL_rn2-c_r1DFdGWlp', ko: '1tw2ZwTw7KZzp5SmL_rn2-c_r1DFdGWlp', poster: 'film3.webp',  video: 'videos/film03.mp4', wide: false }, // Lyric Love Story (9:16)
+    f4:  { num: '04', en: '1wTKFFjSLot0NoXExl03chjCSVFQZ9KWW', ko: '1wTKFFjSLot0NoXExl03chjCSVFQZ9KWW', poster: 'film4.webp',  video: 'videos/film04.mp4', wide: false }, // First Look & Vows (9:16)
+    f6:  { num: '05', en: '1FZwPBvh6uWmR4lmVjwu6dULWkqq1Ec1s', ko: '1FZwPBvh6uWmR4lmVjwu6dULWkqq1Ec1s', poster: 'film5.webp',  video: 'videos/film05.mp4', wide: true },  // Golden Curtain Overture (16:9)
+    f7:  { num: '06', en: '1pI50H0tgpum7s0zshOZkaihS5577KpfO', ko: '1pI50H0tgpum7s0zshOZkaihS5577KpfO', poster: 'film6.webp',  video: 'videos/film06.mp4', wide: true },  // Cinematic Live-Action Film (16:9)
+    f8:  { num: '07', en: '1KhwwHky04D0BCVzjSCZscUU8v_2n3tmA', ko: '1KhwwHky04D0BCVzjSCZscUU8v_2n3tmA', poster: 'film7.webp',  video: 'videos/film07.mp4', wide: true },  // Watercolor 2D Film (16:9)
+    f9:  { num: '08', en: '1pkORvLiW_ZfWAYKb3LC2CT8WMxnGHcYF', ko: '1pkORvLiW_ZfWAYKb3LC2CT8WMxnGHcYF', poster: 'film8.webp',  video: 'videos/film08.mp4', wide: true },  // 3D Fairytale Film (16:9)
+    f10: { num: '09', en: '1-OjPY7gs66ANQ9XRVG_Brz0sk6ZvSWrl', ko: '1-OjPY7gs66ANQ9XRVG_Brz0sk6ZvSWrl', poster: 'film9.webp',  video: 'videos/film09.mp4', wide: true },  // Youth 2D Romance Anime (16:9)
+    f11: { num: '10', en: '1yXKqcHQnyIYioNqKzXWYMsH4kOW2Zo4u', ko: '1yXKqcHQnyIYioNqKzXWYMsH4kOW2Zo4u', poster: 'film10.webp', video: 'videos/film10.mp4', wide: true }   // Golden Hour Rooftop Dance (16:9)
   };
 
   // v9: vertical editorial rows (02–04) and the six wide-screen chapters (05–10), all languages
@@ -142,7 +148,7 @@
     var film = FILMS[id];
     var item = t('films.items.' + id, lang) || {};
     var img = $('#heroPoster');
-    img.src = film.poster;
+    img.src = posterSrc(film);
     img.alt = item.title || '';
     img.setAttribute('width', film.wide ? '1200' : '720');
     img.setAttribute('height', film.wide ? '675' : '960');
@@ -195,7 +201,7 @@
     btn.dataset.film = id;
     btn.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + b.title);
     btn.innerHTML =
-      '<span class="film-feature__frame"><img src="' + film.poster + '" alt="' + escAttr(b.title) + '" width="720" height="960">' + playIcon() + '</span>' +
+      '<span class="film-feature__frame"><img src="' + posterSrc(film) + '" alt="' + escAttr(b.title) + '" width="720" height="960">' + playIcon() + '</span>' +
       '<span class="film-feature__body">' +
         '<span class="film-num">' + b.num + '</span>' +
         '<span class="film-title">' + escAttr(b.title) + '</span>' +
@@ -215,7 +221,7 @@
     btn.style.setProperty('--d', (index * 0.04) + 's');
     btn.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + b.title);
     btn.innerHTML =
-      '<span class="film-row__media"><img src="' + film.poster + '" alt="' + escAttr(b.title) + '" loading="lazy" width="720" height="960">' + playIcon() + '</span>' +
+      '<span class="film-row__media"><img src="' + posterSrc(film) + '" alt="' + escAttr(b.title) + '" loading="lazy" width="720" height="960">' + playIcon() + '</span>' +
       '<span class="film-row__body">' +
         '<span class="film-num">' + b.num + '</span>' +
         '<span class="film-title">' + escAttr(b.title) + '</span>' +
@@ -235,7 +241,7 @@
     card.style.setProperty('--d', (index * 0.07) + 's');
     card.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + item.title);
     card.innerHTML =
-      '<span class="film-card__poster"><img src="' + film.poster + '" alt="' + escAttr(item.title) + '" loading="lazy" width="1200" height="675">' + playIcon() + '</span>' +
+      '<span class="film-card__poster"><img src="' + posterSrc(film) + '" alt="' + escAttr(item.title) + '" loading="lazy" width="1200" height="675">' + playIcon() + '</span>' +
       '<span class="film-num">' + film.num + '</span>' +
       '<span class="film-title">' + escAttr(item.title) + '</span>' +
       '<span class="film-meta">' + escAttr(item.meta) + '</span>' +
@@ -574,7 +580,9 @@
     $('#theaterTitle').textContent = item.title;
     $('#theaterNote').textContent = d.modal.note;
     var frame = $('#theaterFrame');
-    frame.innerHTML = '<iframe src="https://drive.google.com/file/d/' + driveId + '/preview" title="' + escAttr(item.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    // v9.2: native HTML5 <video> — local fast-start MP4 (no Google Drive iframe on tap)
+    frame.innerHTML = '<video class="theater-video" src="' + videoSrc(film) + '" poster="' + posterSrc(film) + '" title="' + escAttr(item.title) + '" controls playsinline webkit-playsinline preload="metadata" style="width:100%;height:100%;background:#000;object-fit:contain;"></video>';
+    var video = frame.querySelector('video');
     var drive = $('#theaterDrive');
     drive.href = 'https://drive.google.com/file/d/' + driveId + '/view';
     drive.textContent = d.modal.openDrive;
@@ -592,6 +600,30 @@
     lockScroll();
     fitTheaterFrame();
     if (window.requestAnimationFrame) window.requestAnimationFrame(fitTheaterFrame);
+    // Autoplay starts inside the user's tap gesture; if the browser blocks sound,
+    // fall back to muted playback so the film still plays (controls allow unmute).
+    if (video) {
+      video.addEventListener('error', function () {
+        var fb = document.createElement('div');
+        fb.className = 'theater-fallback';
+        fb.innerHTML = '<p>' + escAttr(t('modal.note', state.lang)) + '</p>' +
+          '<a class="text-link" href="https://drive.google.com/file/d/' + driveId + '/view" target="_blank" rel="noopener">' + escAttr(d.modal.openDrive) + '</a>';
+        frame.innerHTML = '';
+        frame.appendChild(fb);
+      });
+      try {
+        var p = video.play();
+        if (p && p.catch) {
+          p.catch(function () {
+            try {
+              video.muted = true;
+              var p2 = video.play();
+              if (p2 && p2.catch) p2.catch(function () {});
+            } catch (e) {}
+          });
+        }
+      } catch (e) {}
+    }
     var closeBtn = theater.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus();
   }
@@ -608,6 +640,10 @@
     if (theater.hidden) return;
     theater.hidden = true;
     var frame = $('#theaterFrame');
+    var video = frame.querySelector('video');
+    if (video) {
+      try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {}
+    }
     frame.innerHTML = '';
     frame.style.width = '';
     frame.style.height = '';

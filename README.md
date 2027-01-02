@@ -15,9 +15,12 @@ A single-page, ten-language portfolio and invitation-style inquiry site for **Ba
 - **Films (v9 · 10 approved films, every language):**
   - 01 Hollywood Luxury Editorial (9:16) · 02 “One Year Ago Today…” Diary (9:16) · 03 Lyric Love Story (9:16) · 04 First Look & Vows (9:16)
   - Wide chapters 05–10 (16:9): 05 Golden Curtain Opening · 06 Cinematic Live-Action Film · 07 Watercolor 2D Film · 08 3D Fairytale Film · 09 Youth 2D Romance Anime · 10 Golden Hour Rooftop Dance
-  - Every master ends with the 2.0 s **BARON CINEMA v4** endcard and streams from the public Google Drive folder
-    `1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb` (Google Drive preview in the in-page theater modal; mobile 9:16 at 94vw · 16:9 at 96vw).
-  - The earlier-generation 4-style classics folder stays as an archive shelf link.
+  - Every master ends with the 2.0 s **BARON CINEMA v4** endcard.
+  - **v9.2 playback:** each film plays in the in-page theater modal through a native HTML5 `<video>` element
+    backed by a local fast-start H.264 MP4 (`videos/film01.mp4` … `videos/film10.mp4`, 720p short side, AAC 128k,
+    `+faststart`, 5.4–8.0 MB each, 65.7 MB total) — no Google Drive iframe on tap. The modal keeps a
+    "Download 1080p on Google Drive" link underneath for the full master (`1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb`).
+  - The earlier-generation 4-style classics folder stays as a quiet archive shelf link.
 - **No build step:** static HTML/CSS/JS, deployed with GitHub Pages.
 
 ## Structure
@@ -28,6 +31,7 @@ style.css
 i18n.js      — all copy for the 10 languages
 app.js       — language switcher, menu sheet, theater modal, invitation copy-email, reveal
 film1.webp … film10.webp
+videos/film01.mp4 … videos/film10.mp4  — 720p fast-start HTML5 playback copies
 og.jpg · favicon.svg
 ```
 
