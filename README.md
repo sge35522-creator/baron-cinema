@@ -21,6 +21,8 @@ A single-page, ten-language portfolio and invitation-style inquiry site for **Ba
     `+faststart`, 5.4–8.0 MB each, 65.7 MB total) — no Google Drive iframe on tap. The modal keeps a
     "Download 1080p on Google Drive" link underneath for the full master (`1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb`).
   - The earlier-generation 4-style classics folder stays as a quiet archive shelf link.
+  - **v9.2.3 launch pricing:** KR `₩39,000` / `₩99,000` (Recommended) / `₩199,000` · Global `$29` / `$79` (Recommended) / `$169`.
+  - **v9.2.3 Korean shelf order (`?lang=ko`):** 01 3D 동화 시네마 → 02 시네마틱 실사 → 03–04 애니메이션(청춘 2D · 수채화 2D) → 05–10 글로벌(해외 다인종). Other languages keep the global order (01 Hollywood Luxury Editorial first).
 - **No build step:** static HTML/CSS/JS, deployed with GitHub Pages.
 
 ## Structure

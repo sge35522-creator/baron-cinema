@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BARON CINEMA — i18n dictionary (10 languages; no zh, no ru) · v9.2.2
+   BARON CINEMA — i18n dictionary (10 languages; no zh, no ru) · v9.2.3
    en · ko · ja · es · fr · de · it · pt · ar · vi
    10 approved films (01–10): f1 f2 f3 f4 f6 f7 f8 f9 f10 f11
    ========================================================================== */
@@ -203,7 +203,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 sec",
           "flag": "",
           "features": [
@@ -216,9 +216,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Reception Tribute Film · 35–40 sec",
-          "flag": "Most chosen",
+          "flag": "Recommended",
           "features": [
             "Full story film, 35–40 sec",
             "Custom-written beats & title card",
@@ -229,7 +229,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "The wedding-weekend package",
           "flag": "",
           "features": [
@@ -241,7 +241,7 @@ window.BARON_I18N = {
           "cta": "Inquire — Premiere"
         }
       ],
-      "note": "Per film, USD. Standard 5 business days · Priority 3 days · Rush 72 hours. White-label: your name on the film, zero watermark. Repeat-partner rates and referral commission available."
+      "note": "Launch offer · Per film, USD. Standard 5 business days · Priority 3 days · Rush 72 hours. White-label: your name on the film, zero watermark. Repeat-partner rates and referral commission available."
     },
     "partners": {
       "eyebrow": "For Partners",
@@ -520,13 +520,13 @@ window.BARON_I18N = {
       "note": "표준 영업일 5일 · 우선 3일 · 급행 72시간 — 일정은 결제 전에 확인해 드립니다"
     },
     "pricing": {
-      "eyebrow": "가격 안내",
+      "eyebrow": "런칭 특가 · 가격 안내",
       "titleHtml": "투명한 가격,<br><em>숨은 비용 없이.</em>",
       "intro": "커플이 직접 의뢰하시는 분들을 위한 가격입니다. 모든 작품은 세로 9:16과 가로 16:9 두 버전으로 납품됩니다.",
       "tiers": [
         {
           "name": "티저",
-          "price": "₩59,000",
+          "price": "₩39,000",
           "sub": "컨셉 1종 · 25–30초",
           "flag": "",
           "features": [
@@ -539,9 +539,9 @@ window.BARON_I18N = {
         },
         {
           "name": "시그니처",
-          "price": "₩149,000",
+          "price": "₩99,000",
           "sub": "컨셉 1종 · 35–40초",
-          "flag": "가장 많이 선택",
+          "flag": "추천",
           "features": [
             "스토리 필름 35–40초",
             "스토리에 맞춘 비트·타이틀 각색",
@@ -552,7 +552,7 @@ window.BARON_I18N = {
         },
         {
           "name": "프리미어",
-          "price": "₩299,000",
+          "price": "₩199,000",
           "sub": "풀 패키지",
           "flag": "",
           "features": [
@@ -564,7 +564,7 @@ window.BARON_I18N = {
           "cta": "프리미어 문의하기"
         }
       ],
-      "note": "부가세 포함 · 표준 영업일 5일 · 우선 3일 · 급행 72시간(일정 사전 확인) · 최종 견적은 구성에 따라 안내드립니다."
+      "note": "런칭 특가 · 부가세 포함 · 표준 영업일 5일 · 우선 3일 · 급행 72시간(일정 사전 확인) · 최종 견적은 구성에 따라 안내드립니다."
     },
     "partners": {
       "eyebrow": "제휴 안내",
@@ -861,7 +861,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "セーブ・ザ・デート・シネマ · 15〜30秒",
           "flag": "",
           "features": [
@@ -874,9 +874,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "レセプション・トリビュート · 35〜40秒",
-          "flag": "いちばん人気",
+          "flag": "おすすめ",
           "features": [
             "本編ストーリーフィルム 35〜40秒",
             "オリジナルのビート & タイトルカード",
@@ -887,7 +887,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "ウェディング・ウィークエンド・パッケージ",
           "flag": "",
           "features": [
@@ -1196,7 +1196,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -1209,9 +1209,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Película homenaje · 35–40 s",
-          "flag": "El más elegido",
+          "flag": "Recomendado",
           "features": [
             "Película completa de 35–40 s",
             "Secuencias y tarjeta de título a medida",
@@ -1222,7 +1222,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "El paquete del fin de semana de boda",
           "flag": "",
           "features": [
@@ -1531,7 +1531,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -1544,9 +1544,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Film hommage · 35–40 s",
-          "flag": "Le plus choisi",
+          "flag": "Recommandé",
           "features": [
             "Film complet de 35 à 40 s",
             "Séquences et carton-titre sur mesure",
@@ -1557,7 +1557,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "Le pack du week-end de mariage",
           "flag": "",
           "features": [
@@ -1866,7 +1866,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 Sek.",
           "flag": "",
           "features": [
@@ -1879,9 +1879,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Empfangs-Tributfilm · 35–40 Sek.",
-          "flag": "Am meisten gewählt",
+          "flag": "Empfohlen",
           "features": [
             "Ganzer Storyfilm, 35–40 Sek.",
             "Individuell geschriebene Szenen & Titel",
@@ -1892,7 +1892,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "Das Hochzeitswochenend-Paket",
           "flag": "",
           "features": [
@@ -2201,7 +2201,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -2214,9 +2214,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Film tributo · 35–40 s",
-          "flag": "Il più scelto",
+          "flag": "Consigliato",
           "features": [
             "Film completo di 35–40 s",
             "Sequenze e cartello titolo su misura",
@@ -2227,7 +2227,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "Il pacchetto del weekend di nozze",
           "flag": "",
           "features": [
@@ -2536,7 +2536,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -2549,9 +2549,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Filme tributo · 35–40 s",
-          "flag": "O mais escolhido",
+          "flag": "Recomendado",
           "features": [
             "Filme completo de 35–40 s",
             "Cenas e cartela de título sob medida",
@@ -2562,7 +2562,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "O pacote do fim de semana do casamento",
           "flag": "",
           "features": [
@@ -2871,7 +2871,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "تيزر",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 ثانية",
           "flag": "",
           "features": [
@@ -2884,9 +2884,9 @@ window.BARON_I18N = {
         },
         {
           "name": "سيغنتشر",
-          "price": "$129",
+          "price": "$79",
           "sub": "فيلم تكريم · 35–40 ثانية",
-          "flag": "الأكثر اختيارًا",
+          "flag": "موصى به",
           "features": [
             "فيلم كامل من 35 إلى 40 ثانية",
             "مشاهد وبطاقة عنوان مكتوبة خصيصًا",
@@ -2897,7 +2897,7 @@ window.BARON_I18N = {
         },
         {
           "name": "بريمير",
-          "price": "$249",
+          "price": "$169",
           "sub": "باقة عطلة الزفاف",
           "flag": "",
           "features": [
@@ -3206,7 +3206,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$49",
+          "price": "$29",
           "sub": "Save-the-Date Cinema · 15–30 giây",
           "flag": "",
           "features": [
@@ -3219,9 +3219,9 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$129",
+          "price": "$79",
           "sub": "Phim tri ân tiệc cưới · 35–40 giây",
-          "flag": "Được chọn nhiều nhất",
+          "flag": "Đề xuất",
           "features": [
             "Phim đầy đủ 35–40 giây",
             "Phân cảnh và thẻ tiêu đề viết riêng",
@@ -3232,7 +3232,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$249",
+          "price": "$169",
           "sub": "Gói trọn vẹn cuối tuần cưới",
           "flag": "",
           "features": [
