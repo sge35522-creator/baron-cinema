@@ -10,7 +10,7 @@
   var I18N = window.BARON_I18N || {};
   var STORE_KEY = 'baron-cinema-lang';
   // v9.2: cache-busting query for every asset reference (mobile browsers drop stale v8/v9 cache)
-  var VERSION = '9.2.3';
+  var VERSION = '9.2.4';
   function posterSrc(film) { return film.poster + '?v=' + VERSION; }
   function videoSrc(film) { return film.video + '?v=' + VERSION; }
 
@@ -78,7 +78,7 @@
     return FILMS[id].num;
   }
 
-  var state = { lang: 'en', lastFocus: null, copyTimer: 0 };
+  var state = { lang: 'en', lastFocus: null, copyTimer: 0, theaterGen: 0, selectedTier: -1 };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -427,7 +427,7 @@
   function renderPricing(lang) {
     var box = $('#tiers');
     box.innerHTML = '';
-    (t('pricing.tiers', lang) || []).forEach(function (tier) {
+    (t('pricing.tiers', lang) || []).forEach(function (tier, idx) {
       var wrap = el('div', 'tier' + (tier.flag ? ' tier--featured' : ''));
       wrap.appendChild(el('p', 'tier-flag', tier.flag || ''));
       wrap.appendChild(el('p', 'tier-name', tier.name));
@@ -436,8 +436,12 @@
       var ul = el('ul', 'tier-features');
       tier.features.forEach(function (f) { ul.appendChild(el('li', '', f)); });
       wrap.appendChild(ul);
+      // v9.2.4: remember which tier (name + price) the visitor clicked so the
+      // inquiry mailto subject carries it, e.g. 'Signature ($79)' / '시그니처 (₩99,000)'.
       var a = el('a', 'btn', tier.cta);
       a.href = '#contact';
+      a.dataset.tierIndex = String(idx);
+      a.dataset.tierLabel = tier.name + ' (' + tier.price + ')';
       wrap.appendChild(a);
       box.appendChild(wrap);
     });
@@ -479,14 +483,34 @@
     return 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(subject);
   }
 
+  // v9.2.4: the tier chosen in the pricing table (name + price in the current language)
+  function selectedTierLabel(lang) {
+    if (state.selectedTier < 0) return '';
+    var tiers = t('pricing.tiers', lang) || [];
+    var tier = tiers[state.selectedTier];
+    if (!tier) return '';
+    return tier.name + ' (' + tier.price + ')';
+  }
+
   function renderContact(lang) {
-    var href = mailtoFor(lang);
+    var extra = selectedTierLabel(lang);
+    var href = mailtoFor(lang, extra);
     var mail = $('#inviteMail');
     var copy = $('#inviteCopy');
     var email = $('#inviteEmail');
     if (mail) { mail.href = href; mail.textContent = t('invite.mail', lang) || t('contact.primary', lang) || 'Email'; }
     if (copy) { copy.textContent = t('invite.copy', lang) || 'Copy email'; }
     if (email) { email.href = href; email.textContent = LINKS.email; }
+    var chosen = $('#inviteSelected');
+    if (chosen) {
+      if (extra) {
+        chosen.textContent = (t('invite.selected', lang) || 'Selected package') + ': ' + extra;
+        chosen.hidden = false;
+      } else {
+        chosen.textContent = '';
+        chosen.hidden = true;
+      }
+    }
     var kakao = $('#inviteKakao');
     if (kakao) kakao.hidden = lang !== 'ko';
   }
@@ -590,6 +614,17 @@
 
     if (opts.persist !== false) {
       try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+      // v9.2.4: keep ?lang= in the URL in sync, so a reload or a shared link
+      // stays in the language the visitor actually chose.
+      if (window.history && window.history.replaceState) {
+        try {
+          var u = new URL(window.location.href);
+          if (u.searchParams.get('lang') !== lang) {
+            u.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+          }
+        } catch (e) {}
+      }
     }
   }
 
@@ -647,6 +682,9 @@
   function openTheater(id) {
     var film = FILMS[id];
     if (!film) return;
+    // v9.2.4: generation token — a late error event from a previous/closed film
+    // must never overwrite the film that is open now.
+    var gen = ++state.theaterGen;
     var lang = state.lang;
     var item = t('films.items.' + id, lang);
     var d = I18N[lang];
@@ -680,14 +718,16 @@
     // Autoplay starts inside the user's tap gesture; if the browser blocks sound,
     // fall back to muted playback so the film still plays (controls allow unmute).
     if (video) {
-      video.addEventListener('error', function () {
+      video.onerror = function () {
+        if (gen !== state.theaterGen) return;
+        if (!frame.contains(video)) return;
         var fb = document.createElement('div');
         fb.className = 'theater-fallback';
         fb.innerHTML = '<p>' + escAttr(t('modal.note', state.lang)) + '</p>' +
           '<a class="text-link" href="https://drive.google.com/file/d/' + driveId + '/view" target="_blank" rel="noopener">' + escAttr(d.modal.openDrive) + '</a>';
         frame.innerHTML = '';
         frame.appendChild(fb);
-      });
+      };
       try {
         var p = video.play();
         if (p && p.catch) {
@@ -715,10 +755,14 @@
 
   function closeTheater() {
     if (theater.hidden) return;
+    // v9.2.4: invalidate any pending error handler before clearing the source;
+    // removeAttribute('src') + load() can queue a late MEDIA_ERR_SRC_NOT_SUPPORTED.
+    state.theaterGen++;
     theater.hidden = true;
     var frame = $('#theaterFrame');
     var video = frame.querySelector('video');
     if (video) {
+      video.onerror = null;
       try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {}
     }
     frame.innerHTML = '';
@@ -780,6 +824,17 @@
       return;
     }
 
+    // v9.2.4: pricing CTA — remember the tier so the inquiry mailto gets it in the subject
+    var tierBtn = e.target.closest('#tiers .btn');
+    if (tierBtn) {
+      var tierIdx = parseInt(tierBtn.dataset.tierIndex, 10);
+      if (!isNaN(tierIdx)) {
+        state.selectedTier = tierIdx;
+        renderContact(state.lang);
+      }
+      return;
+    }
+
     if (e.target.closest('#inviteCopy')) {
       copyEmail();
       return;
@@ -796,8 +851,8 @@
       return;
     }
     if (e.key === 'Tab') {
-      var focusables = $all('a[href],button:not([disabled]),summary,iframe,[tabindex]:not([tabindex="-1"])', openModal)
-        .filter(function (n) { return n.offsetParent !== null || n.tagName === 'IFRAME'; });
+      var focusables = $all('a[href],button:not([disabled]),summary,video,[tabindex]:not([tabindex="-1"])', openModal)
+        .filter(function (n) { return n.offsetParent !== null || n.tagName === 'VIDEO'; });
       if (!focusables.length) return;
       var first = focusables[0], last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BARON CINEMA — i18n dictionary (10 languages; no zh, no ru) · v9.2.3
+   BARON CINEMA — i18n dictionary (10 languages; no zh, no ru) · v9.2.4
    en · ko · ja · es · fr · de · it · pt · ar · vi
    10 approved films (01–10): f1 f2 f3 f4 f6 f7 f8 f9 f10 f11
    ========================================================================== */
@@ -80,52 +80,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Hollywood Luxury Editorial",
-          "meta": "23 sec · 9:16",
+          "meta": "25 sec · 9:16",
           "desc": "A Hollywood-magazine wedding editorial — a marble grand hall, a chandelier waltz and a rooftop night terrace, shot like a luxury cover story."
         },
         "f2": {
           "title": "“One Year Ago Today…”",
-          "meta": "38 sec · 9:16",
+          "meta": "40 sec · 9:16",
           "desc": "A tender anniversary diary that turns one ordinary day into the start of every year after."
         },
         "f3": {
           "title": "Lyric Love Story",
-          "meta": "30 sec · 9:16",
+          "meta": "32 sec · 9:16",
           "desc": "A Brooklyn record café, a California coast bike ride, a lakeside bench and a golden meadow — a love story that drifts like the truest lines of a song."
         },
         "f4": {
           "title": "First Look & Vows",
-          "meta": "30 sec · 9:16",
+          "meta": "32 sec · 9:16",
           "desc": "The turn, the tears, the promise — a film built around the first look and the words you keep."
         },
         "f6": {
           "title": "Golden Curtain Opening",
-          "meta": "23 sec · 16:9",
-          "desc": "A golden velvet curtain opens on a candlelit ballroom — a 23-second overture to play just before the film."
+          "meta": "25 sec · 16:9",
+          "desc": "A golden velvet curtain opens on a candlelit ballroom — a 25-second overture to play just before the film."
         },
         "f7": {
           "title": "Cinematic Live-Action Film",
-          "meta": "38 sec · 16:9",
+          "meta": "40 sec · 16:9",
           "desc": "A veil in a sunlit manor room, a golden-hour garden walk, the first look and a sunset embrace — a live-action wedding film shot like a feature."
         },
         "f8": {
           "title": "Watercolor 2D Film",
-          "meta": "38 sec · 16:9",
+          "meta": "40 sec · 16:9",
           "desc": "A rainwashed Mediterranean alley, a lemon-tree laugh, a bougainvillea walk and a lantern waltz above a golden sea — painted in soft watercolor."
         },
         "f9": {
           "title": "3D Fairytale Film",
-          "meta": "38 sec · 16:9",
+          "meta": "40 sec · 16:9",
           "desc": "An autumn park, a teasing maple leaf, a stone bridge at magic hour and a lantern-lit garden waltz — your love story told as a 3D fairytale."
         },
         "f10": {
           "title": "Youth 2D Romance Anime",
-          "meta": "38 sec · 16:9",
+          "meta": "40 sec · 16:9",
           "desc": "Cherry blossoms on a spring hill, a sunlit café window, a river park walk and a rooftop waltz under a pastel sky — a youthful 2D romance anime."
         },
         "f11": {
           "title": "Golden Hour Rooftop Dance",
-          "meta": "23 sec · 16:9",
+          "meta": "25 sec · 16:9",
           "desc": "A rooftop garden strung with warm lights — a bouquet set down, a swing dance and a sunset dip in golden hour."
         }
       },
@@ -233,9 +233,9 @@ window.BARON_I18N = {
           "sub": "The wedding-weekend package",
           "flag": "",
           "features": [
-            "40 sec tribute film + 24 sec opening intro",
+            "40 sec tribute film + 25 sec opening intro",
             "15 sec save-the-date + social cutdown",
-            "English + Korean text version",
+            "English voice-over + subtitle version",
             "Rush delivery in 72 hours"
           ],
           "cta": "Inquire — Premiere"
@@ -285,7 +285,7 @@ window.BARON_I18N = {
         ],
         [
           "What do we receive?",
-          "A vertical 9:16 master and a landscape 16:9 master, 1080p MP4 — with English voice-over and English on-screen text, or the Korean-subtitled version."
+          "A vertical 9:16 master and a landscape 16:9 master, 1080p MP4 — with English voice-over and English on-screen text, or a subtitled version."
         ],
         [
           "How do couples use the film?",
@@ -324,7 +324,9 @@ window.BARON_I18N = {
       "copy": "Copy email",
       "copied": "Copied",
       "note": "100% online · Worldwide",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Replies within 12–24 hours",
+      "selected": "Selected package"
     },
     "modal": {
       "close": "Close",
@@ -342,7 +344,7 @@ window.BARON_I18N = {
   "ko": {
     "meta": {
       "title": "Baron Cinema — 럭셔리 웨딩 식전영상 · 시네마틱 스토리 필름",
-      "desc": "배런 시네마는 예식 전 스크린에 띄우는 25–40초 시네마틱 웨딩 필름을 제작합니다. 대표 컨셉 5편, 황금 커튼 오프닝 24초, 시그니처 4화풍 클래식 4편까지 총 10편. 9:16·16:9, 100% 온라인, 영업일 5일 납품."
+      "desc": "배런 시네마는 예식 전 스크린에 띄우는 25–40초 시네마틱 웨딩 필름을 제작합니다. 3D 동화 시네마·시네마틱 실사·애니메이션·글로벌 컬렉션까지 총 10편. 9:16·16:9, 100% 온라인, 영업일 5일 납품."
     },
     "nav": {
       "craft": "제작 방식",
@@ -364,7 +366,7 @@ window.BARON_I18N = {
     "hero": {
       "eyebrow": "Premium Wedding Films · 100% Online",
       "titleHtml": "당신의 사랑을, <em>한 편의 영화로.</em>",
-      "lede": "예식장 스크린을 위한 23–38초 시네마틱 스토리, 총 10편. 3D 동화 시네마와 시네마틱 실사, 수채화 2D·청춘 2D 로맨스 애니, 그리고 해외 다인종 글로벌 샘플까지 — 대면 미팅 없이 연출·음악·보이스까지 배런 시네마가 완성합니다.",
+      "lede": "예식장 스크린을 위한 25–40초 시네마틱 스토리, 총 10편. 3D 동화 시네마와 시네마틱 실사, 수채화 2D·청춘 2D 로맨스 애니, 그리고 해외 다인종 글로벌 샘플까지 — 대면 미팅 없이 연출·음악·보이스까지 배런 시네마가 완성합니다.",
       "ctaPlay": "쇼릴 재생하기",
       "watch": "필름 보기",
       "ctaInquire": "제작 문의하기",
@@ -393,52 +395,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "할리우드 럭셔리 에디토리얼",
-          "meta": "23초 · 9:16",
+          "meta": "25초 · 9:16",
           "desc": "대리석 그랜드 홀, 샹들리에 아래 왈츠, 밤이 내린 루프탑 테라스까지 — 할리우드 매거진 커버처럼 연출한 럭셔리 웨딩 에디토리얼."
         },
         "f2": {
           "title": "“1년 전 오늘…” 다이어리",
-          "meta": "38초 · 9:16",
+          "meta": "40초 · 9:16",
           "desc": "평범한 하루가 앞으로의 모든 해의 시작이 된 순간을 담은 다이어리."
         },
         "f3": {
           "title": "가사처럼 흐르는 러브스토리",
-          "meta": "30초 · 9:16",
+          "meta": "32초 · 9:16",
           "desc": "브루클린 LP 카페의 이어폰, 캘리포니아 해안 자전거, 호숫가 벤치, 그리고 황금빛 들판의 포옹 — 노래의 가장 솔직한 가사처럼 흐르는 사랑."
         },
         "f4": {
           "title": "퍼스트룩 & 서약",
-          "meta": "30초 · 9:16",
+          "meta": "32초 · 9:16",
           "desc": "돌아보는 순간, 눈물, 그리고 약속 — 퍼스트룩과 서약의 말을 중심으로 만든 필름."
         },
         "f6": {
           "title": "황금 커튼 오프닝",
-          "meta": "23초 · 16:9 · 식전 오프닝 인트로",
-          "desc": "황금빛 벨벳 커튼이 열리며 촛불 샹들리에 연회장이 드러나는 23초 오프닝. 본편 상영 직전에 틀어주세요."
+          "meta": "25초 · 16:9 · 식전 오프닝 인트로",
+          "desc": "황금빛 벨벳 커튼이 열리며 촛불 샹들리에 연회장이 드러나는 25초 오프닝. 본편 상영 직전에 틀어주세요."
         },
         "f7": {
           "title": "시네마틱 실사",
-          "meta": "38초 · 16:9",
+          "meta": "40초 · 16:9",
           "desc": "햇살 드는 저택의 면사포, 골든아워 정원 산책, 퍼스트룩과 노을 속 포옹까지 — 장편영화처럼 촬영한 실사 웨딩 필름."
         },
         "f8": {
           "title": "수채화 2D",
-          "meta": "38초 · 16:9",
+          "meta": "40초 · 16:9",
           "desc": "비 갠 지중해 해안 골목, 레몬 나무 아래 웃음, 부겐빌레아 꽃길, 그리고 황금빛 바다 위 등불 왈츠 — 따뜻한 수채화로 그린 이야기."
         },
         "f9": {
           "title": "3D 동화 시네마",
-          "meta": "38초 · 16:9",
+          "meta": "40초 · 16:9",
           "desc": "가을 공원, 단풍잎 장난, 매직아워 돌다리, 그리고 등불 정원의 왈츠 — 사랑을 3D 동화로 빚은 필름."
         },
         "f10": {
           "title": "청춘 2D 로맨스 애니",
-          "meta": "38초 · 16:9",
+          "meta": "40초 · 16:9",
           "desc": "봄날 언덕의 벚꽃, 햇살 드는 카페 창가, 한강 공원 산책, 파스텔 노을 루프탑 왈츠 — 청춘 로맨스 극장판 애니메이션."
         },
         "f11": {
           "title": "골든아워 루프탑 댄스",
-          "meta": "23초 · 16:9",
+          "meta": "25초 · 16:9",
           "desc": "따뜻한 전등이 걸린 루프탑 정원 — 꽃다발을 내려놓고, 스트링 라이트 아래 스윙 댄스와 노을 속 딥까지, 황금빛 시간의 순수한 기쁨."
         }
       },
@@ -556,7 +558,7 @@ window.BARON_I18N = {
           "sub": "풀 패키지",
           "flag": "",
           "features": [
-            "40초 본편 + 24초 황금 커튼 오프닝",
+            "40초 본편 + 25초 황금 커튼 오프닝",
             "15초 SNS 컷다운",
             "한국어 자막 버전 포함",
             "72시간 급행 납품"
@@ -647,7 +649,9 @@ window.BARON_I18N = {
       "copy": "이메일 복사",
       "copied": "복사되었습니다",
       "note": "100% 온라인 · 전 세계 어디서나",
-      "kakao": "카카오톡 1:1 오픈채팅"
+      "kakao": "카카오톡 1:1 오픈채팅",
+      "reply": "12~24시간 내 회신",
+      "selected": "선택한 패키지"
     },
     "modal": {
       "close": "닫기",
@@ -738,52 +742,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "ハリウッド・ラグジュアリー・エディトリアル",
-          "meta": "23秒 · 9:16",
+          "meta": "25秒 · 9:16",
           "desc": "大理石のグランドホール、シャンデリアのワルツ、夜のルーフトップテラス——ハリウッド誌の表紙のように演出したラグジュアリーなウェディング・エディトリアル。"
         },
         "f2": {
           "title": "「一年前の今日…」ダイアリー",
-          "meta": "38秒 · 9:16",
+          "meta": "40秒 · 9:16",
           "desc": "何気ない一日が、その後のすべての年の始まりになる瞬間を綴ったダイアリー。"
         },
         "f3": {
           "title": "歌詞のように流れるラブストーリー",
-          "meta": "30秒 · 9:16",
+          "meta": "32秒 · 9:16",
           "desc": "ブルックリンのレコードカフェ、カリフォルニアの海岸線を走る自転車、湖辺のベンチ、そして黄金の草原の抱擁——歌のいちばん正直な一節のように流れる愛。"
         },
         "f4": {
           "title": "ファーストルック & 誓い",
-          "meta": "30秒 · 9:16",
+          "meta": "32秒 · 9:16",
           "desc": "振り返る瞬間、涙、そして誓い——ファーストルックと誓いの言葉を軸にしたフィルム。"
         },
         "f6": {
           "title": "ゴールデンカーテン・オープニング",
-          "meta": "23秒 · 16:9",
-          "desc": "黄金のベルベットカーテンが開き、キャンドルのシャンデリアが灯る23秒のオープニング。本編の直前にお使いください。"
+          "meta": "25秒 · 16:9",
+          "desc": "黄金のベルベットカーテンが開き、キャンドルのシャンデリアが灯る25秒のオープニング。本編の直前にお使いください。"
         },
         "f7": {
           "title": "シネマティック実写",
-          "meta": "38秒 · 16:9",
+          "meta": "40秒 · 16:9",
           "desc": "陽射しの館のベール、ゴールデンアワーの庭の散歩、ファーストルックと夕陽の抱擁——長編映画のように撮った実写ウェディングフィルム。"
         },
         "f8": {
           "title": "水彩2D",
-          "meta": "38秒 · 16:9",
+          "meta": "40秒 · 16:9",
           "desc": "雨上がりの地中海の路地、レモンの木の下の笑顔、ブーゲンビリアの小道、黄金の海に浮かぶランタンのワルツ——やわらかな水彩で描く物語。"
         },
         "f9": {
           "title": "3Dフェアリーテール",
-          "meta": "38秒 · 16:9",
+          "meta": "40秒 · 16:9",
           "desc": "秋の公園、紅葉のいたずら、マジックアワーの石橋、ランタン灯る庭のワルツ——愛の物語を3Dのおとぎ話で。"
         },
         "f10": {
           "title": "青春2Dロマンス・アニメ",
-          "meta": "38秒 · 16:9",
+          "meta": "40秒 · 16:9",
           "desc": "春の丘の桜、陽射しのカフェの窓辺、川辺の公園の散歩、パステル色の空のルーフトップ・ワルツ——青春ロマンス劇場版アニメーション。"
         },
         "f11": {
           "title": "ゴールデンアワー・ルーフトップダンス",
-          "meta": "23秒 · 16:9",
+          "meta": "25秒 · 16:9",
           "desc": "温かな電球を灯したルーフトップガーデン——花束を置き、ストリングライトの下でスウィングダンス、夕陽の中でディップ。黄金の時間の歓び。"
         }
       },
@@ -891,9 +895,9 @@ window.BARON_I18N = {
           "sub": "ウェディング・ウィークエンド・パッケージ",
           "flag": "",
           "features": [
-            "40秒本編 + 24秒オープニング",
+            "40秒本編 + 25秒オープニング",
             "15秒セーブ・ザ・デート + SNSカット",
-            "英語 + 韓国語テロップ版",
+            "英語ナレーション + 字幕版",
             "72時間で特急納品"
           ],
           "cta": "プレミアを相談"
@@ -943,7 +947,7 @@ window.BARON_I18N = {
         ],
         [
           "どんなファイルが届きますか？",
-          "縦9:16・横16:9のマスターを1080p MP4でお届けします。英語ナレーション＋英語テロップ、または韓国語テロップ版をお選びいただけます。"
+          "縦9:16・横16:9のマスターを1080p MP4でお届けします。英語ナレーション＋英語テロップ、または字幕版をお選びいただけます。"
         ],
         [
           "どんな場面で使えますか？",
@@ -982,7 +986,9 @@ window.BARON_I18N = {
       "copy": "メールをコピー",
       "copied": "コピーしました",
       "note": "100% オンライン · 世界どこでも",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "12〜24時間以内に返信",
+      "selected": "選択したパッケージ"
     },
     "modal": {
       "close": "閉じる",
@@ -1073,52 +1079,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Editorial de lujo de Hollywood",
-          "meta": "23 s · 9:16",
+          "meta": "25 s · 9:16",
           "desc": "Un editorial de bodas digno de revista de Hollywood: un gran salón de mármol, un vals bajo la lámpara de araña y una terraza nocturna en la azotea."
         },
         "f2": {
           "title": "«Tal día como hoy, hace un año…»",
-          "meta": "38 s · 9:16",
+          "meta": "40 s · 9:16",
           "desc": "Un diario tierno de aniversario que convierte un día cualquiera en el comienzo de todos los años siguientes."
         },
         "f3": {
           "title": "Historia de amor en verso",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "Una cafetería de vinilos en Brooklyn, una ruta en bicicleta por la costa de California, un banco junto al lago y un prado dorado: una historia que fluye como los versos más sinceros de una canción."
         },
         "f4": {
           "title": "Primera mirada y votos",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "El giro, las lágrimas, la promesa: una película construida sobre la primera mirada y las palabras que elegís guardar."
         },
         "f6": {
           "title": "Apertura de cortina dorada",
-          "meta": "23 s · 16:9",
-          "desc": "Una cortina dorada de terciopelo se abre a un salón de araña y velas: una obertura de 23 segundos para proyectar justo antes de la película."
+          "meta": "25 s · 16:9",
+          "desc": "Una cortina dorada de terciopelo se abre a un salón de araña y velas: una obertura de 25 segundos para proyectar justo antes de la película."
         },
         "f7": {
           "title": "Película cinematográfica de imagen real",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un velo en una mansión soleada, un paseo por el jardín a la hora dorada, la primera mirada y un abrazo al atardecer: rodada como un largometraje."
         },
         "f8": {
           "title": "Película en acuarela 2D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un callejón mediterráneo tras la lluvia, una risa bajo un limonero, un sendero de buganvillas y un vals de farolillos sobre un mar dorado: pintada en acuarela suave."
         },
         "f9": {
           "title": "Película de cuento 3D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un parque en otoño, una hoja de arce juguetona, un puente de piedra a la hora mágica y un vals en un jardín de farolillos: tu historia contada como un cuento 3D."
         },
         "f10": {
           "title": "Anime romántico 2D juvenil",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Cerezos en flor en una colina, una ventana de café al sol, un paseo junto al río y un vals en la azotea bajo un cielo pastel: un anime romántico juvenil."
         },
         "f11": {
           "title": "Baile en azotea a la hora dorada",
-          "meta": "23 s · 16:9",
+          "meta": "25 s · 16:9",
           "desc": "Un jardín en la azotea con luces cálidas: dejar el ramo, un baile swing y un descenso al atardecer en plena hora dorada."
         }
       },
@@ -1226,9 +1232,9 @@ window.BARON_I18N = {
           "sub": "El paquete del fin de semana de boda",
           "flag": "",
           "features": [
-            "Película de 40 s + apertura de 24 s",
+            "Película de 40 s + apertura de 25 s",
             "Save-the-date de 15 s + versión para redes",
-            "Versión con texto en inglés + coreano",
+            "Voz en inglés + versión con subtítulos",
             "Entrega exprés en 72 horas"
           ],
           "cta": "Consultar — Premiere"
@@ -1278,7 +1284,7 @@ window.BARON_I18N = {
         ],
         [
           "¿Qué recibimos?",
-          "Un máster vertical 9:16 y otro horizontal 16:9 en MP4 1080p, con voz y texto en pantalla en inglés o la versión con subtítulos en coreano."
+          "Un máster vertical 9:16 y otro horizontal 16:9 en MP4 1080p, con voz y texto en pantalla en inglés, o una versión con subtítulos."
         ],
         [
           "¿Cómo se usa la película?",
@@ -1317,7 +1323,9 @@ window.BARON_I18N = {
       "copy": "Copiar correo",
       "copied": "Copiado",
       "note": "100 % en línea · Todo el mundo",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Respuesta en 12–24 horas",
+      "selected": "Paquete seleccionado"
     },
     "modal": {
       "close": "Cerrar",
@@ -1408,52 +1416,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Éditorial de luxe hollywoodien",
-          "meta": "23 s · 9:16",
+          "meta": "25 s · 9:16",
           "desc": "Un éditorial de mariage digne d’un magazine hollywoodien : grand hall de marbre, valse sous le lustre et terrasse nocturne sur les toits."
         },
         "f2": {
           "title": "« Il y a un an aujourd’hui… »",
-          "meta": "38 s · 9:16",
+          "meta": "40 s · 9:16",
           "desc": "Un journal intime tendre qui fait d’un jour ordinaire le début de toutes les années à venir."
         },
         "f3": {
           "title": "Histoire d’amour en chanson",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "Un café à vinyles à Brooklyn, une balade à vélo sur la côte californienne, un banc au bord du lac et une prairie dorée — une histoire qui coule comme les vers les plus sincères d’une chanson."
         },
         "f4": {
           "title": "Premier regard et vœux",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "Le retournement, les larmes, la promesse — un film construit autour du premier regard et des mots que vous gardez."
         },
         "f6": {
           "title": "Ouverture au rideau d’or",
-          "meta": "23 s · 16:9",
-          "desc": "Un rideau de velours doré s’ouvre sur une salle aux lustres de bougies : une ouverture de 23 secondes à lancer juste avant le film."
+          "meta": "25 s · 16:9",
+          "desc": "Un rideau de velours doré s’ouvre sur une salle aux lustres de bougies : une ouverture de 25 secondes à lancer juste avant le film."
         },
         "f7": {
           "title": "Film cinématographique en prises de vues réelles",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un voile dans un manoir ensoleillé, une promenade au jardin à l’heure dorée, le premier regard et une étreinte au coucher du soleil — tourné comme un long métrage."
         },
         "f8": {
           "title": "Film aquarelle 2D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Une ruelle méditerranéenne après la pluie, un rire sous un citronnier, un sentier de bougainvilliers et une valse aux lanternes au-dessus d’une mer dorée — peint à l’aquarelle."
         },
         "f9": {
           "title": "Film conte de fées 3D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un parc d’automne, une feuille d’érable espiègle, un pont de pierre à l’heure magique et une valse dans un jardin aux lanternes — votre histoire en conte 3D."
         },
         "f10": {
           "title": "Anime romantique 2D jeunesse",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Cerisiers en fleurs sur une colline, une fenêtre de café ensoleillée, une balade au bord du fleuve et une valse sur les toits sous un ciel pastel — un anime romantique de jeunesse."
         },
         "f11": {
           "title": "Danse sur les toits à l’heure dorée",
-          "meta": "23 s · 16:9",
+          "meta": "25 s · 16:9",
           "desc": "Un jardin sur les toits éclairé de guirlandes — le bouquet posé, un swing endiablé et une chute au coucher du soleil, à l’heure dorée."
         }
       },
@@ -1561,9 +1569,9 @@ window.BARON_I18N = {
           "sub": "Le pack du week-end de mariage",
           "flag": "",
           "features": [
-            "Film de 40 s + ouverture de 24 s",
+            "Film de 40 s + ouverture de 25 s",
             "Save-the-date de 15 s + version réseaux",
-            "Version texte anglais + coréen",
+            "Voix en anglais + version sous-titrée",
             "Livraison express en 72 heures"
           ],
           "cta": "Demander — Premiere"
@@ -1613,7 +1621,7 @@ window.BARON_I18N = {
         ],
         [
           "Que recevons-nous ?",
-          "Un master vertical 9:16 et un horizontal 16:9 en MP4 1080p, avec voix et texte à l’écran en anglais, ou la version sous-titrée en coréen."
+          "Un master vertical 9:16 et un horizontal 16:9 en MP4 1080p, avec voix et texte à l’écran en anglais, ou une version sous-titrée."
         ],
         [
           "Comment le film est-il utilisé ?",
@@ -1652,7 +1660,9 @@ window.BARON_I18N = {
       "copy": "Copier l’e-mail",
       "copied": "Copié",
       "note": "100 % en ligne · Partout dans le monde",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Réponse sous 12 à 24 heures",
+      "selected": "Formule choisie"
     },
     "modal": {
       "close": "Fermer",
@@ -1743,52 +1753,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Hollywood-Luxus-Editorial",
-          "meta": "23 Sek. · 9:16",
+          "meta": "25 Sek. · 9:16",
           "desc": "Ein Hochzeits-Editorial wie aus einem Hollywood-Magazin – Marmorsaal, Walzer unter dem Kronleuchter und eine nächtliche Dachterrasse."
         },
         "f2": {
           "title": "„Heute vor einem Jahr …“",
-          "meta": "38 Sek. · 9:16",
+          "meta": "40 Sek. · 9:16",
           "desc": "Ein zartes Jubiläumstagebuch, das einen gewöhnlichen Tag zum Anfang aller Jahre danach macht."
         },
         "f3": {
           "title": "Liebesgeschichte wie ein Liedtext",
-          "meta": "30 Sek. · 9:16",
+          "meta": "32 Sek. · 9:16",
           "desc": "Ein Plattencafé in Brooklyn, eine Radtour an der kalifornischen Küste, eine Bank am See und eine goldene Wiese – eine Liebesgeschichte, die fließt wie die ehrlichsten Zeilen eines Liedes."
         },
         "f4": {
           "title": "First Look & Gelübde",
-          "meta": "30 Sek. · 9:16",
+          "meta": "32 Sek. · 9:16",
           "desc": "Der Augenblick, die Tränen, das Versprechen – ein Film um den ersten Blick und die Worte, die Sie halten."
         },
         "f6": {
           "title": "Goldener Vorhang – Auftakt",
-          "meta": "23 Sek. · 16:9",
-          "desc": "Ein goldener Samtvorhang öffnet sich zu einem Saal mit Kerzenleuchtern – ein 23-sekündiger Auftakt direkt vor dem Film."
+          "meta": "25 Sek. · 16:9",
+          "desc": "Ein goldener Samtvorhang öffnet sich zu einem Saal mit Kerzenleuchtern – ein 25-sekündiger Auftakt direkt vor dem Film."
         },
         "f7": {
           "title": "Cinematischer Realfilm",
-          "meta": "38 Sek. · 16:9",
+          "meta": "40 Sek. · 16:9",
           "desc": "Ein Schleier im sonnigen Herrenhaus, ein Gartenweg in der goldenen Stunde, der erste Blick und eine Umarmung bei Sonnenuntergang – gedreht wie ein Spielfilm."
         },
         "f8": {
           "title": "Aquarell-2D-Film",
-          "meta": "38 Sek. · 16:9",
+          "meta": "40 Sek. · 16:9",
           "desc": "Eine regengewaschene Mittelmeergasse, ein Lachen unter dem Zitronenbaum, ein Bougainvillea-Weg und ein Laternenwalzer über goldenem Meer – in zartem Aquarell gemalt."
         },
         "f9": {
           "title": "3D-Märchenfilm",
-          "meta": "38 Sek. · 16:9",
+          "meta": "40 Sek. · 16:9",
           "desc": "Ein Herbstpark, ein neckisches Ahornblatt, eine Steinbrücke zur magischen Stunde und ein Laternenwalzer im Garten – Ihre Liebe als 3D-Märchen."
         },
         "f10": {
           "title": "Jugend-2D-Romance-Anime",
-          "meta": "38 Sek. · 16:9",
+          "meta": "40 Sek. · 16:9",
           "desc": "Kirschblüten am Frühlingshügel, ein sonniges Caféfenster, ein Spaziergang am Fluss und ein Dachterrassenwalzer unter pastellfarbenem Himmel – ein jugendlicher 2D-Romance-Anime."
         },
         "f11": {
           "title": "Golden-Hour-Dachterrassentanz",
-          "meta": "23 Sek. · 16:9",
+          "meta": "25 Sek. · 16:9",
           "desc": "Ein Dachgarten mit warmen Lichterketten – der Strauß abgelegt, ein Swingtanz und ein Dip bei Sonnenuntergang in der goldenen Stunde."
         }
       },
@@ -1896,9 +1906,9 @@ window.BARON_I18N = {
           "sub": "Das Hochzeitswochenend-Paket",
           "flag": "",
           "features": [
-            "40-Sek.-Film + 24-Sek.-Auftakt",
+            "40-Sek.-Film + 25-Sek.-Auftakt",
             "15-Sek.-Save-the-Date + Social-Version",
-            "Textfassung auf Englisch + Koreanisch",
+            "Englische Stimme + Untertitelversion",
             "Express-Lieferung in 72 Stunden"
           ],
           "cta": "Anfragen — Premiere"
@@ -1948,7 +1958,7 @@ window.BARON_I18N = {
         ],
         [
           "Was erhalten wir?",
-          "Einen vertikalen 9:16-Master und einen horizontalen 16:9-Master als 1080p-MP4 – mit englischer Stimme und Texteinblendung oder der koreanisch untertitelten Version."
+          "Einen vertikalen 9:16-Master und einen horizontalen 16:9-Master als 1080p-MP4 – mit englischer Stimme und Texteinblendung oder einer untertitelten Version."
         ],
         [
           "Wie wird der Film eingesetzt?",
@@ -1987,7 +1997,9 @@ window.BARON_I18N = {
       "copy": "E-Mail kopieren",
       "copied": "Kopiert",
       "note": "100 % online · Weltweit",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Antwort innerhalb von 12–24 Stunden",
+      "selected": "Gewähltes Paket"
     },
     "modal": {
       "close": "Schließen",
@@ -2078,52 +2090,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Editoriale di lusso hollywoodiano",
-          "meta": "23 s · 9:16",
+          "meta": "25 s · 9:16",
           "desc": "Un editoriale di nozze da rivista di Hollywood: gran salone di marmo, valzer sotto il lampadario e terrazza notturna sul tetto."
         },
         "f2": {
           "title": "«Un anno fa oggi…»",
-          "meta": "38 s · 9:16",
+          "meta": "40 s · 9:16",
           "desc": "Un tenero diario d’anniversario che trasforma un giorno qualunque nell’inizio di tutti gli anni a venire."
         },
         "f3": {
           "title": "Storia d’amore in versi",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "Un caffè di dischi a Brooklyn, una biciclettata sulla costa californiana, una panchina sul lago e un prato dorato: una storia che scorre come i versi più sinceri di una canzone."
         },
         "f4": {
           "title": "Primo sguardo e voti",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "Il voltarsi, le lacrime, la promessa: un film costruito sul primo sguardo e sulle parole che scegliete di mantenere."
         },
         "f6": {
           "title": "Apertura del sipario d’oro",
-          "meta": "23 s · 16:9",
-          "desc": "Un sipario di velluto dorato si apre su una sala di candele e lampadari: un’apertura di 23 secondi da proiettare subito prima del film."
+          "meta": "25 s · 16:9",
+          "desc": "Un sipario di velluto dorato si apre su una sala di candele e lampadari: un’apertura di 25 secondi da proiettare subito prima del film."
         },
         "f7": {
           "title": "Film cinematografico live-action",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un velo in una villa soleggiata, una passeggiata nel giardino all’ora d’oro, il primo sguardo e un abbraccio al tramonto: girato come un lungometraggio."
         },
         "f8": {
           "title": "Film acquerello 2D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un vicolo mediterraneo dopo la pioggia, una risata sotto il limone, un sentiero di buganvillee e un valzer di lanterne su un mare dorato: dipinto ad acquerello."
         },
         "f9": {
           "title": "Film fiaba 3D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Un parco d’autunno, una foglia d’acero birichina, un ponte di pietra all’ora magica e un valzer in un giardino di lanterne: la vostra storia come fiaba 3D."
         },
         "f10": {
           "title": "Anime romantico 2D giovanile",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Ciliegi in fiore su una collina, una finestra di caffè al sole, una passeggiata sul fiume e un valzer sul tetto sotto un cielo pastello: un anime romantico giovanile."
         },
         "f11": {
           "title": "Danza in terrazza all’ora d’oro",
-          "meta": "23 s · 16:9",
+          "meta": "25 s · 16:9",
           "desc": "Un giardino pensile con luci calde: il bouquet posato, uno swing dance e una dip al tramonto nell’ora d’oro."
         }
       },
@@ -2231,9 +2243,9 @@ window.BARON_I18N = {
           "sub": "Il pacchetto del weekend di nozze",
           "flag": "",
           "features": [
-            "Film di 40 s + apertura di 24 s",
+            "Film di 40 s + apertura di 25 s",
             "Save-the-date di 15 s + versione social",
-            "Versione testo inglese + coreano",
+            "Voce in inglese + versione sottotitolata",
             "Consegna express in 72 ore"
           ],
           "cta": "Richiedi — Premiere"
@@ -2283,7 +2295,7 @@ window.BARON_I18N = {
         ],
         [
           "Cosa riceviamo?",
-          "Un master verticale 9:16 e uno orizzontale 16:9 in MP4 1080p, con voce e testo su schermo in inglese oppure la versione sottotitolata in coreano."
+          "Un master verticale 9:16 e uno orizzontale 16:9 in MP4 1080p, con voce e testo su schermo in inglese oppure una versione sottotitolata."
         ],
         [
           "Come si usa il film?",
@@ -2322,7 +2334,9 @@ window.BARON_I18N = {
       "copy": "Copia e-mail",
       "copied": "Copiato",
       "note": "100% online · In tutto il mondo",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Risposta entro 12–24 ore",
+      "selected": "Pacchetto selezionato"
     },
     "modal": {
       "close": "Chiudi",
@@ -2413,52 +2427,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Editorial de luxo de Hollywood",
-          "meta": "23 s · 9:16",
+          "meta": "25 s · 9:16",
           "desc": "Um editorial de casamento digno de revista de Hollywood: grande salão de mármore, valsa sob o lustre e terraço noturno no topo."
         },
         "f2": {
           "title": "“Um ano atrás hoje…”",
-          "meta": "38 s · 9:16",
+          "meta": "40 s · 9:16",
           "desc": "Um diário de aniversário delicado que transforma um dia comum no começo de todos os anos seguintes."
         },
         "f3": {
           "title": "História de amor em versos",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "Um café de discos no Brooklyn, um passeio de bicicleta pela costa da Califórnia, um banco à beira do lago e um campo dourado: uma história que flui como os versos mais sinceros de uma canção."
         },
         "f4": {
           "title": "Primeiro olhar e votos",
-          "meta": "30 s · 9:16",
+          "meta": "32 s · 9:16",
           "desc": "O virar, as lágrimas, a promessa — um filme construído em torno do primeiro olhar e das palavras que vocês guardam."
         },
         "f6": {
           "title": "Abertura da cortina dourada",
-          "meta": "23 s · 16:9",
-          "desc": "Uma cortina de veludo dourada se abre para um salão de velas e lustres: uma abertura de 23 segundos para exibir logo antes do filme."
+          "meta": "25 s · 16:9",
+          "desc": "Uma cortina de veludo dourada se abre para um salão de velas e lustres: uma abertura de 25 segundos para exibir logo antes do filme."
         },
         "f7": {
           "title": "Filme cinematográfico live-action",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Um véu em uma mansão ensolarada, uma caminhada no jardim na hora dourada, o primeiro olhar e um abraço ao pôr do sol: filmado como um longa-metragem."
         },
         "f8": {
           "title": "Filme em aquarela 2D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Uma viela mediterrânea após a chuva, uma risada sob o limoeiro, um caminho de buganvílias e uma valsa de lanternas sobre um mar dourado: pintado em aquarela suave."
         },
         "f9": {
           "title": "Filme de conto de fadas 3D",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Um parque de outono, uma folha de bordo travessa, uma ponte de pedra na hora mágica e uma valsa em um jardim de lanternas: sua história em conto 3D."
         },
         "f10": {
           "title": "Anime romântico 2D juvenil",
-          "meta": "38 s · 16:9",
+          "meta": "40 s · 16:9",
           "desc": "Cerejeiras em flor numa colina, uma janela de café ao sol, uma caminhada à beira do rio e uma valsa no terraço sob um céu pastel: um anime romântico juvenil."
         },
         "f11": {
           "title": "Dança no terraço na hora dourada",
-          "meta": "23 s · 16:9",
+          "meta": "25 s · 16:9",
           "desc": "Um jardim no terraço com luzes quentes: o buquê pousado, um swing dance e um dip ao pôr do sol na hora dourada."
         }
       },
@@ -2566,9 +2580,9 @@ window.BARON_I18N = {
           "sub": "O pacote do fim de semana do casamento",
           "flag": "",
           "features": [
-            "Filme de 40 s + abertura de 24 s",
+            "Filme de 40 s + abertura de 25 s",
             "Save-the-date de 15 s + versão para redes",
-            "Versão com texto em inglês + coreano",
+            "Narração em inglês + versão legendada",
             "Entrega expressa em 72 horas"
           ],
           "cta": "Consultar — Premiere"
@@ -2618,7 +2632,7 @@ window.BARON_I18N = {
         ],
         [
           "O que recebemos?",
-          "Um master vertical 9:16 e um horizontal 16:9 em MP4 1080p, com narração e texto na tela em inglês ou a versão com legendas em coreano."
+          "Um master vertical 9:16 e um horizontal 16:9 em MP4 1080p, com narração e texto na tela em inglês ou uma versão legendada."
         ],
         [
           "Como o filme é usado?",
@@ -2657,7 +2671,9 @@ window.BARON_I18N = {
       "copy": "Copiar e-mail",
       "copied": "Copiado",
       "note": "100% online · Todo o mundo",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Resposta em 12–24 horas",
+      "selected": "Pacote selecionado"
     },
     "modal": {
       "close": "Fechar",
@@ -2748,52 +2764,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "إيديتوريال هوليوودي فاخر",
-          "meta": "23 ثانية · 9:16",
+          "meta": "25 ثانية · 9:16",
           "desc": "إيديتوريال زفاف فاخر بروح مجلات هوليوود: قاعة رخامية كبرى، وفالس تحت الثريا، وشرفة ليلية على السطح."
         },
         "f2": {
           "title": "«في مثل هذا اليوم قبل عام…»",
-          "meta": "38 ثانية · 9:16",
+          "meta": "40 ثانية · 9:16",
           "desc": "يوميات ذكرى رقيقة تحوّل يومًا عاديًا إلى بداية كل عام بعده."
         },
         "f3": {
           "title": "قصة حب ككلمات أغنية",
-          "meta": "30 ثانية · 9:16",
+          "meta": "32 ثانية · 9:16",
           "desc": "مقهى أسطوانات في بروكلين، وجولة دراجات على ساحل كاليفورنيا، ومقعد بجانب البحيرة، ومرج ذهبي — قصة حب تنساب كأصدق كلمات الأغنية."
         },
         "f4": {
-          "title": "النظرة الأولى والعنود",
-          "meta": "30 ثانية · 9:16",
+          "title": "النظرة الأولى والعهود",
+          "meta": "32 ثانية · 9:16",
           "desc": "الالتفاتة، والدموع، والوعد — فيلم يتشكّل حول النظرة الأولى والكلمات التي اختَرتما أن تبقيا عليها."
         },
         "f6": {
           "title": "افتتاحية الستارة الذهبية",
-          "meta": "23 ثانية · 16:9",
-          "desc": "ستارة مخملية ذهبية تنفتح على قاعة مضاءة بالشموع والثريات: افتتاحية من 23 ثانية تُعرض قبل الفيلم مباشرة."
+          "meta": "25 ثانية · 16:9",
+          "desc": "ستارة مخملية ذهبية تنفتح على قاعة مضاءة بالشموع والثريات: افتتاحية من 25 ثانية تُعرض قبل الفيلم مباشرة."
         },
         "f7": {
           "title": "فيلم سينمائي حقيقي",
-          "meta": "38 ثانية · 16:9",
+          "meta": "40 ثانية · 16:9",
           "desc": "طرحة في قصر تملؤه الشمس، ونزهة في الحديقة وقت الذهب، والنظرة الأولى وعناق عند الغروب — فيلم زفاف حقيقي مصوّر كفيلم روائي."
         },
         "f8": {
           "title": "فيلم ألوان مائية 2D",
-          "meta": "38 ثانية · 16:9",
+          "meta": "40 ثانية · 16:9",
           "desc": "زقاق متوسطي بعد المطر، وضحكة تحت شجرة الليمون، وممر من زهر الجهنمية، وفالس فوانيس فوق بحر ذهبي — مرسوم بالألوان المائية الدافئة."
         },
         "f9": {
           "title": "فيلم حكاية خيالية 3D",
-          "meta": "38 ثانية · 16:9",
+          "meta": "40 ثانية · 16:9",
           "desc": "حديقة خريفية، وورقة قيقب لعوبة، وجسر حجري في الساعة السحرية، وفالس في حديقة الفوانيس — قصتك بحكاية خيالية ثلاثية الأبعاد."
         },
         "f10": {
           "title": "أنمي رومانسي شبابي 2D",
-          "meta": "38 ثانية · 16:9",
+          "meta": "40 ثانية · 16:9",
           "desc": "أزهار الكرز على تلّ ربيعي، ونافذة مقهى مشمسة، ونزهة بجانب النهر، وفالس على السطح تحت سماء باستيل — أنمي رومانسي شبابي."
         },
         "f11": {
           "title": "رقصة السطح في الساعة الذهبية",
-          "meta": "23 ثانية · 16:9",
+          "meta": "25 ثانية · 16:9",
           "desc": "حديقة على السطح تضيئها مصابيح دافئة: باقة تُوضع جانبًا، ورقصة سوينغ، وانحناءة عند الغروب في الساعة الذهبية."
         }
       },
@@ -2901,9 +2917,9 @@ window.BARON_I18N = {
           "sub": "باقة عطلة الزفاف",
           "flag": "",
           "features": [
-            "فيلم 40 ثانية + افتتاحية 24 ثانية",
+            "فيلم 40 ثانية + افتتاحية 25 ثانية",
             "Save-the-Date من 15 ثانية + نسخة للتواصل الاجتماعي",
-            "نسخة نصية بالإنجليزية + الكورية",
+            "صوت بالإنجليزية + نسخة بترجمة",
             "تسليم مستعجل خلال 72 ساعة"
           ],
           "cta": "استفسر — بريمير"
@@ -2953,7 +2969,7 @@ window.BARON_I18N = {
         ],
         [
           "ماذا نستلم؟",
-          "نسخة عمودية 9:16 وأخرى أفقية 16:9 بصيغة MP4 بدقة 1080p، بصوت ونص على الشاشة بالإنجليزية أو النسخة المترجمة بالكورية."
+          "نسخة عمودية 9:16 وأخرى أفقية 16:9 بصيغة MP4 بدقة 1080p، بصوت ونص على الشاشة بالإنجليزية أو نسخة مترجمة."
         ],
         [
           "كيف يُستخدم الفيلم؟",
@@ -2992,7 +3008,9 @@ window.BARON_I18N = {
       "copy": "انسخ البريد",
       "copied": "تم النسخ",
       "note": "100% عبر الإنترنت · حول العالم",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "الرد خلال 12–24 ساعة",
+      "selected": "الباقة المختارة"
     },
     "modal": {
       "close": "إغلاق",
@@ -3083,52 +3101,52 @@ window.BARON_I18N = {
       "items": {
         "f1": {
           "title": "Editorial Hollywood sang trọng",
-          "meta": "23 giây · 9:16",
+          "meta": "25 giây · 9:16",
           "desc": "Editorial cưới sang trọng như trang bìa tạp chí Hollywood: sảnh đá cẩm thạch, điệu valse dưới đèn chùm và sân thượng đêm huyền ảo."
         },
         "f2": {
           "title": "“Ngày này năm ngoái…”",
-          "meta": "38 giây · 9:16",
+          "meta": "40 giây · 9:16",
           "desc": "Một cuốn nhật ký kỷ niệm dịu dàng, biến một ngày bình thường thành khởi đầu của mọi năm sau."
         },
         "f3": {
           "title": "Chuyện tình như lời ca",
-          "meta": "30 giây · 9:16",
+          "meta": "32 giây · 9:16",
           "desc": "Quán cà phê đĩa than ở Brooklyn, đạp xe dọc bờ biển California, ghế bên hồ và cánh đồng vàng — chuyện tình trôi như những lời ca chân thành nhất."
         },
         "f4": {
           "title": "Ánh nhìn đầu tiên & Lời thề",
-          "meta": "30 giây · 9:16",
+          "meta": "32 giây · 9:16",
           "desc": "Cái ngoảnh lại, giọt nước mắt, lời hứa — bộ phim dựng quanh ánh nhìn đầu tiên và những lời hai bạn giữ."
         },
         "f6": {
           "title": "Màn mở đầu rèm vàng",
-          "meta": "23 giây · 16:9",
-          "desc": "Rèm nhung vàng mở ra sảnh tiệc đèn nến — đoạn mở đầu 23 giây để chiếu ngay trước bộ phim."
+          "meta": "25 giây · 16:9",
+          "desc": "Rèm nhung vàng mở ra sảnh tiệc đèn nến — đoạn mở đầu 25 giây để chiếu ngay trước bộ phim."
         },
         "f7": {
           "title": "Phim điện ảnh người thật",
-          "meta": "38 giây · 16:9",
+          "meta": "40 giây · 16:9",
           "desc": "Mạng che mặt trong căn biệt thự ngập nắng, dạo vườn giờ vàng, ánh nhìn đầu tiên và cái ôm lúc hoàng hôn — quay như một bộ phim điện ảnh."
         },
         "f8": {
           "title": "Phim màu nước 2D",
-          "meta": "38 giây · 16:9",
+          "meta": "40 giây · 16:9",
           "desc": "Con hẻm Địa Trung Hải sau mưa, tiếng cười dưới tán chanh, lối đi hoa giấy và điệu valse đèn lồng trên biển vàng — vẽ bằng màu nước êm dịu."
         },
         "f9": {
           "title": "Phim cổ tích 3D",
-          "meta": "38 giây · 16:9",
+          "meta": "40 giây · 16:9",
           "desc": "Công viên mùa thu, chiếc lá phong tinh nghịch, cây cầu đá giờ huyền diệu và điệu valse trong vườn đèn lồng — chuyện tình kể bằng cổ tích 3D."
         },
         "f10": {
           "title": "Anime tình yêu tuổi trẻ 2D",
-          "meta": "38 giây · 16:9",
+          "meta": "40 giây · 16:9",
           "desc": "Hoa anh đào trên đồi xuân, cửa sổ quán cà phê ngập nắng, dạo bờ sông và điệu valse trên sân thượng dưới bầu trời pastel — anime tình yêu tuổi trẻ."
         },
         "f11": {
           "title": "Khiêu vũ sân thượng giờ vàng",
-          "meta": "23 giây · 16:9",
+          "meta": "25 giây · 16:9",
           "desc": "Khu vườn trên sân thượng với dây đèn ấm áp: đặt bó hoa xuống, điệu swing và cú ngả người lúc hoàng hôn trong giờ vàng."
         }
       },
@@ -3236,9 +3254,9 @@ window.BARON_I18N = {
           "sub": "Gói trọn vẹn cuối tuần cưới",
           "flag": "",
           "features": [
-            "Phim 40 giây + mở đầu 24 giây",
+            "Phim 40 giây + mở đầu 25 giây",
             "Save-the-Date 15 giây + bản cắt mạng xã hội",
-            "Bản chữ tiếng Anh + tiếng Hàn",
+            "Giọng tiếng Anh + bản phụ đề",
             "Giao nhanh trong 72 giờ"
           ],
           "cta": "Tư vấn — Premiere"
@@ -3288,7 +3306,7 @@ window.BARON_I18N = {
         ],
         [
           "Chúng tôi nhận được gì?",
-          "Bản master dọc 9:16 và ngang 16:9, MP4 1080p, kèm giọng và chữ trên màn hình tiếng Anh hoặc bản phụ đề tiếng Hàn."
+          "Bản master dọc 9:16 và ngang 16:9, MP4 1080p, kèm giọng và chữ trên màn hình tiếng Anh hoặc bản phụ đề."
         ],
         [
           "Phim được dùng thế nào?",
@@ -3327,7 +3345,9 @@ window.BARON_I18N = {
       "copy": "Sao chép email",
       "copied": "Đã sao chép",
       "note": "100% trực tuyến · Toàn cầu",
-      "kakao": "KakaoTalk 1:1"
+      "kakao": "KakaoTalk 1:1",
+      "reply": "Phản hồi trong 12–24 giờ",
+      "selected": "Gói đã chọn"
     },
     "modal": {
       "close": "Đóng",
