@@ -10,7 +10,7 @@
   var I18N = window.BARON_I18N || {};
   var STORE_KEY = 'baron-cinema-lang';
   // v9.2: cache-busting query for every asset reference (mobile browsers drop stale v8/v9 cache)
-  var VERSION = '9.2';
+  var VERSION = '9.2.1';
   function posterSrc(film) { return film.poster + '?v=' + VERSION; }
   function videoSrc(film) { return film.video + '?v=' + VERSION; }
 

@@ -203,7 +203,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 sec",
           "flag": "",
           "features": [
@@ -216,7 +216,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Reception Tribute Film · 35–40 sec",
           "flag": "Most chosen",
           "features": [
@@ -229,7 +229,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "The wedding-weekend package",
           "flag": "",
           "features": [
@@ -516,7 +516,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "티저",
-          "price": "₩190,000",
+          "price": "₩59,000",
           "sub": "컨셉 1종 · 25–30초",
           "flag": "",
           "features": [
@@ -529,7 +529,7 @@ window.BARON_I18N = {
         },
         {
           "name": "시그니처",
-          "price": "₩290,000",
+          "price": "₩149,000",
           "sub": "컨셉 1종 · 35–40초",
           "flag": "가장 많이 선택",
           "features": [
@@ -542,7 +542,7 @@ window.BARON_I18N = {
         },
         {
           "name": "프리미어",
-          "price": "₩390,000",
+          "price": "₩299,000",
           "sub": "풀 패키지",
           "flag": "",
           "features": [
@@ -851,7 +851,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "セーブ・ザ・デート・シネマ · 15〜30秒",
           "flag": "",
           "features": [
@@ -864,7 +864,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "レセプション・トリビュート · 35〜40秒",
           "flag": "いちばん人気",
           "features": [
@@ -877,7 +877,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "ウェディング・ウィークエンド・パッケージ",
           "flag": "",
           "features": [
@@ -1186,7 +1186,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -1199,7 +1199,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Película homenaje · 35–40 s",
           "flag": "El más elegido",
           "features": [
@@ -1212,7 +1212,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "El paquete del fin de semana de boda",
           "flag": "",
           "features": [
@@ -1521,7 +1521,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -1534,7 +1534,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Film hommage · 35–40 s",
           "flag": "Le plus choisi",
           "features": [
@@ -1547,7 +1547,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "Le pack du week-end de mariage",
           "flag": "",
           "features": [
@@ -1856,7 +1856,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 Sek.",
           "flag": "",
           "features": [
@@ -1869,7 +1869,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Empfangs-Tributfilm · 35–40 Sek.",
           "flag": "Am meisten gewählt",
           "features": [
@@ -1882,7 +1882,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "Das Hochzeitswochenend-Paket",
           "flag": "",
           "features": [
@@ -2191,7 +2191,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -2204,7 +2204,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Film tributo · 35–40 s",
           "flag": "Il più scelto",
           "features": [
@@ -2217,7 +2217,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "Il pacchetto del weekend di nozze",
           "flag": "",
           "features": [
@@ -2526,7 +2526,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 s",
           "flag": "",
           "features": [
@@ -2539,7 +2539,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Filme tributo · 35–40 s",
           "flag": "O mais escolhido",
           "features": [
@@ -2552,7 +2552,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "O pacote do fim de semana do casamento",
           "flag": "",
           "features": [
@@ -2861,7 +2861,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "تيزر",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 ثانية",
           "flag": "",
           "features": [
@@ -2874,7 +2874,7 @@ window.BARON_I18N = {
         },
         {
           "name": "سيغنتشر",
-          "price": "$390",
+          "price": "$129",
           "sub": "فيلم تكريم · 35–40 ثانية",
           "flag": "الأكثر اختيارًا",
           "features": [
@@ -2887,7 +2887,7 @@ window.BARON_I18N = {
         },
         {
           "name": "بريمير",
-          "price": "$490",
+          "price": "$249",
           "sub": "باقة عطلة الزفاف",
           "flag": "",
           "features": [
@@ -3196,7 +3196,7 @@ window.BARON_I18N = {
       "tiers": [
         {
           "name": "Teaser",
-          "price": "$290",
+          "price": "$49",
           "sub": "Save-the-Date Cinema · 15–30 giây",
           "flag": "",
           "features": [
@@ -3209,7 +3209,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Signature",
-          "price": "$390",
+          "price": "$129",
           "sub": "Phim tri ân tiệc cưới · 35–40 giây",
           "flag": "Được chọn nhiều nhất",
           "features": [
@@ -3222,7 +3222,7 @@ window.BARON_I18N = {
         },
         {
           "name": "Premiere",
-          "price": "$490",
+          "price": "$249",
           "sub": "Gói trọn vẹn cuối tuần cưới",
           "flag": "",
           "features": [
