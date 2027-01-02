@@ -136,7 +136,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "Your story, your concept.",
-        "desc": "Not sure which of the five fits? Tell us one memory and we’ll shape a bespoke concept around it.",
+        "desc": "Not sure which of the ten fits? Tell us one memory and we’ll shape a bespoke concept around it.",
         "cta": "Start an inquiry"
       },
       "wide": {
@@ -152,7 +152,7 @@ window.BARON_I18N = {
       "p2": "We work entirely online. You send your photographs, names, dates and a few words about how you met; we handle the rest.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "9:16 vertical + 16:9 landscape masters"
         ],
         [
@@ -444,7 +444,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "두 분만의 이야기, 두 분만의 컨셉.",
-        "desc": "다섯 가지 중 어떤 게 맞을지 고민되시나요? 기억 하나만 알려주시면 맞춤 컨셉으로 설계해 드립니다.",
+        "desc": "열 가지 중 어떤 게 맞을지 고민되시나요? 기억 하나만 알려주시면 맞춤 컨셉으로 설계해 드립니다.",
         "cta": "문의 시작하기"
       },
       "classics": {
@@ -465,7 +465,7 @@ window.BARON_I18N = {
       "p2": "모든 작업은 온라인으로 진행됩니다. 사진, 이름, 날짜, 그리고 처음 만난 이야기 몇 줄만 보내주시면 나머지는 저희가 맡습니다.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "9:16 세로 + 16:9 가로 마스터"
         ],
         [
@@ -602,7 +602,7 @@ window.BARON_I18N = {
         ],
         [
           "예식장에서 바로 재생할 수 있나요?",
-          "네. 모든 마스터는 1080p, 24fps, H.264 MP4로 LED 스크린, 프로젝터, SNS에서 바로 재생됩니다."
+          "네. 모든 마스터는 1080p, 30fps, H.264 MP4로 LED 스크린, 프로젝터, SNS에서 바로 재생됩니다."
         ]
       ]
     },
@@ -784,7 +784,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "あなたの物語に、あなたのコンセプトを。",
-        "desc": "5つの中からどれが合うか迷ったら。思い出をひとつ教えてください。オーダーメイドのコンセプトをご提案します。",
+        "desc": "10本の中からどれが合うか迷ったら。思い出をひとつ教えてください。オーダーメイドのコンセプトをご提案します。",
         "cta": "相談を始める"
       },
       "wide": {
@@ -800,7 +800,7 @@ window.BARON_I18N = {
       "p2": "すべてのやり取りはオンラインで完結します。お写真、お名前、日付、出会いのエピソードを数行送っていただければ、あとは私たちにお任せください。",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "9:16 縦 + 16:9 横マスター"
         ],
         [
@@ -1119,7 +1119,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "Tu historia, tu concepto.",
-        "desc": "¿No sabes cuál de los cinco encaja? Cuéntanos un recuerdo y crearemos un concepto a medida a partir de él.",
+        "desc": "¿No sabes cuál de las diez encaja? Cuéntanos un recuerdo y crearemos un concepto a medida a partir de él.",
         "cta": "Iniciar consulta"
       },
       "wide": {
@@ -1135,7 +1135,7 @@ window.BARON_I18N = {
       "p2": "Trabajamos por completo en línea. Nos enviáis vuestras fotos, nombres, fechas y unas líneas sobre cómo os conocisteis; del resto nos encargamos nosotros.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "masters verticales 9:16 + horizontales 16:9"
         ],
         [
@@ -1454,7 +1454,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "Votre histoire, votre concept.",
-        "desc": "Vous hésitez entre les cinq ? Racontez-nous un souvenir et nous créerons un concept sur mesure autour de lui.",
+        "desc": "Vous hésitez entre les dix ? Racontez-nous un souvenir et nous créerons un concept sur mesure autour de lui.",
         "cta": "Démarrer une demande"
       },
       "wide": {
@@ -1470,7 +1470,7 @@ window.BARON_I18N = {
       "p2": "Tout se passe en ligne. Vous nous envoyez vos photos, vos prénoms, vos dates et quelques lignes sur votre rencontre ; nous nous occupons du reste.",
       "facts": [
         [
-          "1080×1920 · 24 i/s",
+          "1080×1920 · 30 i/s",
           "masters verticaux 9:16 + horizontaux 16:9"
         ],
         [
@@ -1789,7 +1789,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "Ihre Geschichte, Ihr Konzept.",
-        "desc": "Sie wissen nicht, welches der fünf passt? Erzählen Sie uns eine Erinnerung – wir formen daraus ein eigenes Konzept.",
+        "desc": "Sie wissen nicht, welches der zehn passt? Erzählen Sie uns eine Erinnerung – wir formen daraus ein eigenes Konzept.",
         "cta": "Anfrage starten"
       },
       "wide": {
@@ -1805,7 +1805,7 @@ window.BARON_I18N = {
       "p2": "Wir arbeiten vollständig online. Sie schicken uns Ihre Fotos, Namen, Daten und ein paar Zeilen darüber, wie Sie sich kennengelernt haben – um den Rest kümmern wir uns.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "9:16 vertikal + 16:9 horizontal"
         ],
         [
@@ -2124,7 +2124,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "La tua storia, il tuo concept.",
-        "desc": "Non sapete quale dei cinque fa per voi? Raccontateci un ricordo e costruiremo un concept su misura.",
+        "desc": "Non sapete quale delle dieci fa per voi? Raccontateci un ricordo e costruiremo un concept su misura.",
         "cta": "Inizia una richiesta"
       },
       "wide": {
@@ -2140,7 +2140,7 @@ window.BARON_I18N = {
       "p2": "Lavoriamo interamente online. Voi ci inviate le foto, i nomi, le date e qualche riga su come vi siete conosciuti; al resto pensiamo noi.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "master verticali 9:16 + orizzontali 16:9"
         ],
         [
@@ -2459,7 +2459,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "Sua história, seu conceito.",
-        "desc": "Não sabe qual dos cinco combina? Conte uma lembrança e criamos um conceito sob medida a partir dela.",
+        "desc": "Não sabe qual dos dez combina? Conte uma lembrança e criamos um conceito sob medida a partir dela.",
         "cta": "Iniciar uma consulta"
       },
       "wide": {
@@ -2475,7 +2475,7 @@ window.BARON_I18N = {
       "p2": "Trabalhamos totalmente online. Você envia as fotos, os nomes, as datas e algumas linhas sobre como se conheceram; o resto é com a gente.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "masters verticais 9:16 + horizontais 16:9"
         ],
         [
@@ -2794,7 +2794,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "حكايتكما، مفهومكما.",
-        "desc": "لستما متأكدين أيّ المفاهيم الخمسة يناسبكما؟ أخبرانا بذكرى واحدة وسنصمم مفهومًا خاصًا حولها.",
+        "desc": "لستما متأكدين أيّ الأفلام العشرة يناسبكما؟ أخبرانا بذكرى واحدة وسنصمم مفهومًا خاصًا حولها.",
         "cta": "ابدأ الاستفسار"
       },
       "wide": {
@@ -2810,7 +2810,7 @@ window.BARON_I18N = {
       "p2": "نعمل بالكامل عبر الإنترنت. أرسلا إلينا الصور والأسماء والتواريخ وبضعة أسطر عن كيف التقيتما، ونحن نتولّى الباقي.",
       "facts": [
         [
-          "1080×1920 · 24 إطارًا/ث",
+          "1080×1920 · 30 إطارًا/ث",
           "نسخ عمودية 9:16 + أفقية 16:9"
         ],
         [
@@ -3129,7 +3129,7 @@ window.BARON_I18N = {
       },
       "bespoke": {
         "title": "Câu chuyện của bạn, ý tưởng của bạn.",
-        "desc": "Chưa chắc ý tưởng nào trong năm hợp với bạn? Kể một ký ức, chúng tôi sẽ dựng ý tưởng riêng quanh nó.",
+        "desc": "Chưa chắc ý tưởng nào trong mười hợp với bạn? Kể một ký ức, chúng tôi sẽ dựng ý tưởng riêng quanh nó.",
         "cta": "Bắt đầu tư vấn"
       },
       "wide": {
@@ -3145,7 +3145,7 @@ window.BARON_I18N = {
       "p2": "Chúng tôi làm việc hoàn toàn trực tuyến. Bạn gửi ảnh, tên, ngày tháng và vài dòng về lần đầu gặp nhau; phần còn lại để chúng tôi lo.",
       "facts": [
         [
-          "1080×1920 · 24 fps",
+          "1080×1920 · 30 fps",
           "bản master dọc 9:16 + ngang 16:9"
         ],
         [
