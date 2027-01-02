@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BARON CINEMA — app.js (v8 · Maison Ivory editorial)
+   BARON CINEMA — app.js (v9 · Maison Ivory editorial · 10-film collection)
    Language switching (10 languages, RTL aware), full-bleed hero, editorial
    film chapters, menu sheet, invitation copy-email, theater modal, language
    modal, reveal animations.
@@ -25,30 +25,34 @@
   var CODES = LANGUAGES.map(function (l) { return l.code; });
 
   var LINKS = {
-    enFolder: 'https://drive.google.com/drive/folders/1ECgxnN_t7CAYHWYCuEBVrJH5vbcNCjEa',
-    koFolder: 'https://drive.google.com/drive/folders/1HoHxWeJ5czDdn5loh8whSBCf_O82SAsQ',
+    // v9: new public Drive folder — 10 approved masters (each with the 2.0 s BARON CINEMA endcard)
+    enFolder: 'https://drive.google.com/drive/folders/1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb',
+    koFolder: 'https://drive.google.com/drive/folders/1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb',
+    // archive folders (earlier-generation 4-style classics, kept as an archive)
     classics: 'https://drive.google.com/drive/folders/1Y3uJ5BKLjJrb5QjiHg9bgd4vjWZ8pQG7',
     koClassics: 'https://drive.google.com/drive/folders/1m3H9epvtEjq7lKwzv9nAKFSJUSY9lVhx',
     kakao: 'https://open.kakao.com/o/souqET3i',
     email: 'sge35522@gmail.com'
   };
 
+  // v9 — the 10 approved films (Drive folder 1Y0sFUrGEx8QTDfYQ_wJuyGeYJMCaGAsb).
+  // Every master already ends with the 2.0 s 'BARON CINEMA v4' endcard. No subtitle track — one ID for every language.
   var FILMS = {
-    f1: { num: '01', en: '1bHmWhYJ3CV-fgXT44q6BhP4zqlICCAUf', ko: '1rBo-NsG-iynBH1MVFqxGkLckcM3DU0EU', poster: 'film1.webp', wide: false },
-    f2: { num: '02', en: '1NCWOcayJjS8EPAvvKg69RNykh8Zc8GE9', ko: '12dilnwzbk5Z6PnTK5HFOd_RE6YBIQZ3d', poster: 'film2.webp', wide: false },
-    f3: { num: '03', en: '1a-nhsMsCPgVkcKMGaQtsOfJy3FBH60f7', ko: '1s4-nxljA9BamtNFCWkTNNfphsH1M3RPC', poster: 'film3.webp', wide: false },
-    f4: { num: '04', en: '1z8JBbuCVHW4ri5hpqRJCZznMn9xuGhyF', ko: '1YufbqaSa72l8m2WzwimLlvvHX9bI6INC', poster: 'film4.webp', wide: false },
-    f5: { num: '05', en: '1OjLK-TIJD_TZzxu-WRMvg5eXCXYBF8V9', ko: '1IbE_x9y1gPLqA71wPwCLDj2o8kM4T8ie', poster: 'film5.webp', wide: false },
-    f6: { num: '06', en: '1eZJszWqgcsLVOvkTgwcAOX_jxiOlD1d3', ko: '1eZJszWqgcsLVOvkTgwcAOX_jxiOlD1d3', poster: 'film6.webp', wide: true },
-    // v7: Korean signature 4-style classics (public Drive folder 1m3H9epvtEjq7lKwzv9nAKFSJUSY9lVhx)
-    f7: { num: '07', en: '12CpZNN-6g0Lg-6TZL4ioAG3mzJjOyoEz', ko: '12CpZNN-6g0Lg-6TZL4ioAG3mzJjOyoEz', poster: 'film7.webp', wide: true },
-    f8: { num: '08', en: '1ozje2t6Yzjt4p1xAkevrUgqwDGjvAlFI', ko: '1ozje2t6Yzjt4p1xAkevrUgqwDGjvAlFI', poster: 'film8.webp', wide: true },
-    f9: { num: '09', en: '18nyasAIBMbeFXaDz3OMu4xBRrLC6edbF', ko: '18nyasAIBMbeFXaDz3OMu4xBRrLC6edbF', poster: 'film9.webp', wide: true },
-    f10: { num: '10', en: '19VWrGnhLd4T-PFO2m8FdGZ_YEKERMXAH', ko: '19VWrGnhLd4T-PFO2m8FdGZ_YEKERMXAH', poster: 'film10.webp', wide: true }
+    f1:  { num: '01', en: '10Sqf8AN9chHB_M4lBF7KLXhmkGGp-fq3', ko: '10Sqf8AN9chHB_M4lBF7KLXhmkGGp-fq3', poster: 'film1.webp',  wide: false }, // Hollywood Luxury Editorial (9:16)
+    f2:  { num: '02', en: '16Xt67o1arU6xVnkfFHWeolW5nuF15L5n', ko: '16Xt67o1arU6xVnkfFHWeolW5nuF15L5n', poster: 'film2.webp',  wide: false }, // “One Year Ago Today…” Diary (9:16)
+    f3:  { num: '03', en: '1tw2ZwTw7KZzp5SmL_rn2-c_r1DFdGWlp', ko: '1tw2ZwTw7KZzp5SmL_rn2-c_r1DFdGWlp', poster: 'film3.webp',  wide: false }, // Lyric Love Story (9:16)
+    f4:  { num: '04', en: '1wTKFFjSLot0NoXExl03chjCSVFQZ9KWW', ko: '1wTKFFjSLot0NoXExl03chjCSVFQZ9KWW', poster: 'film4.webp',  wide: false }, // First Look & Vows (9:16)
+    f6:  { num: '05', en: '1FZwPBvh6uWmR4lmVjwu6dULWkqq1Ec1s', ko: '1FZwPBvh6uWmR4lmVjwu6dULWkqq1Ec1s', poster: 'film5.webp',  wide: true },  // Golden Curtain Overture (16:9)
+    f7:  { num: '06', en: '1pI50H0tgpum7s0zshOZkaihS5577KpfO', ko: '1pI50H0tgpum7s0zshOZkaihS5577KpfO', poster: 'film6.webp',  wide: true },  // Cinematic Live-Action Film (16:9)
+    f8:  { num: '07', en: '1KhwwHky04D0BCVzjSCZscUU8v_2n3tmA', ko: '1KhwwHky04D0BCVzjSCZscUU8v_2n3tmA', poster: 'film7.webp',  wide: true },  // Watercolor 2D Film (16:9)
+    f9:  { num: '08', en: '1pkORvLiW_ZfWAYKb3LC2CT8WMxnGHcYF', ko: '1pkORvLiW_ZfWAYKb3LC2CT8WMxnGHcYF', poster: 'film8.webp',  wide: true },  // 3D Fairytale Film (16:9)
+    f10: { num: '09', en: '1-OjPY7gs66ANQ9XRVG_Brz0sk6ZvSWrl', ko: '1-OjPY7gs66ANQ9XRVG_Brz0sk6ZvSWrl', poster: 'film9.webp',  wide: true },  // Youth 2D Romance Anime (16:9)
+    f11: { num: '10', en: '1yXKqcHQnyIYioNqKzXWYMsH4kOW2Zo4u', ko: '1yXKqcHQnyIYioNqKzXWYMsH4kOW2Zo4u', poster: 'film10.webp', wide: true }   // Golden Hour Rooftop Dance (16:9)
   };
 
-  // v7: the four Korean 4-style classics shown as chapters 07–10 on the Korean page only
-  var KO_FOUR = ['f7', 'f8', 'f9', 'f10'];
+  // v9: vertical editorial rows (02–04) and the six wide-screen chapters (05–10), all languages
+  var FILM_ROWS = ['f2', 'f3', 'f4'];
+  var WIDE_CHAPTERS = ['f6', 'f7', 'f8', 'f9', 'f10', 'f11'];
 
   var state = { lang: 'en', lastFocus: null, copyTimer: 0 };
 
@@ -246,54 +250,36 @@
     featureMount.innerHTML = '';
     featureMount.appendChild(buildFilmFeature('f1', lang));
 
-    // 2) Asymmetric two-column editorial rows — 02 · 03 · 04 · 05
+    // 2) Asymmetric two-column editorial rows — 02 · 03 · 04
     var rows = $('#filmRows');
     rows.innerHTML = '';
-    ['f2', 'f3', 'f4', 'f5'].forEach(function (id, i) {
+    FILM_ROWS.forEach(function (id, i) {
       rows.appendChild(buildFilmRow(id, lang, i, i % 2 === 1));
     });
 
-    // 3) Bonus opening (Korean only) — 06
+    // 3) v9: the bonus single-card mount is retired — film 05 now opens the wide chapter grid
     var bonusMount = $('#bonusMount');
-    bonusMount.innerHTML = '';
-    if (lang === 'ko' && t('films.items.f6', lang)) {
-      var wrap = el('div', 'bonus-wrap');
-      var card = el('button', 'bonus-card reveal');
-      card.type = 'button';
-      card.dataset.film = 'f6';
-      card.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + t('films.items.f6.title', lang));
-      card.innerHTML =
-        '<span class="bonus-frame"><img src="' + FILMS.f6.poster + '" alt="' + escAttr(t('films.items.f6.title', lang)) + '" loading="lazy" width="1200" height="675">' + playIcon() + '</span>' +
-        '<span class="film-num">' + t('films.bonusTag', lang) + ' · 06</span>' +
-        '<span class="film-title">' + escAttr(t('films.items.f6.title', lang)) + '</span>' +
-        '<span class="film-meta">' + escAttr(t('films.items.f6.meta', lang)) + '</span>' +
-        '<span class="film-desc">' + escAttr(t('films.items.f6.desc', lang)) + '</span>' +
-        '<span class="film-watch">' + escAttr(t('films.watch', lang)) + ' <span class="arrow" aria-hidden="true">→</span></span>';
-      wrap.appendChild(card);
-      bonusMount.appendChild(wrap);
-    }
+    if (bonusMount) bonusMount.innerHTML = '';
 
-    // 4) Korean signature 4-style classics (07–10) — magazine chapter
+    // 4) Wide-screen chapters 05–10 (every language) — 2-column magazine grid
     var fourMount = $('#fourMount');
     if (fourMount) {
       fourMount.innerHTML = '';
-      if (lang === 'ko') {
-        var fourCopy = t('films.styles4', lang) || {};
-        var fourReady = KO_FOUR.every(function (id) { return FILMS[id] && t('films.items.' + id, lang); });
-        if (fourReady) {
-          var four = el('div', 'ko-four');
-          var fourHead = el('header', 'ko-four-head reveal');
-          fourHead.innerHTML =
-            '<p class="eyebrow">' + escAttr(fourCopy.eyebrow || '') + '</p>' +
-            '<h3>' + (fourCopy.titleHtml || '') + '</h3>' +
-            '<span class="rule" aria-hidden="true"></span>' +
-            '<p class="ko-four-intro">' + escAttr(fourCopy.intro || '') + '</p>';
-          four.appendChild(fourHead);
-          var fourGrid = el('div', 'film-grid--wide');
-          KO_FOUR.forEach(function (id, i) { fourGrid.appendChild(buildWideCard(id, lang, i)); });
-          four.appendChild(fourGrid);
-          fourMount.appendChild(four);
-        }
+      var wideCopy = t('films.wide', lang) || {};
+      var wideReady = WIDE_CHAPTERS.every(function (id) { return FILMS[id] && t('films.items.' + id, lang); });
+      if (wideReady) {
+        var wide = el('div', 'ko-four');
+        var wideHead = el('header', 'ko-four-head reveal');
+        wideHead.innerHTML =
+          '<p class="eyebrow">' + escAttr(wideCopy.eyebrow || '') + '</p>' +
+          '<h3>' + (wideCopy.titleHtml || '') + '</h3>' +
+          '<span class="rule" aria-hidden="true"></span>' +
+          '<p class="ko-four-intro">' + escAttr(wideCopy.intro || '') + '</p>';
+        wide.appendChild(wideHead);
+        var wideGrid = el('div', 'film-grid--wide');
+        WIDE_CHAPTERS.forEach(function (id, i) { wideGrid.appendChild(buildWideCard(id, lang, i)); });
+        wide.appendChild(wideGrid);
+        fourMount.appendChild(wide);
       }
     }
 
