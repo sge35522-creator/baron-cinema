@@ -273,6 +273,12 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px);}
 .film-feature__frame{
   position:relative;display:block;width:100%;max-width:540px;aspect-ratio:3/4;overflow:hidden;background:#E3DACC;
 }
+/* v9.2.2 — wide (16:9) feature for the Korean shelf: 3D Fairytale first, Live-Action second */
+.film-feature--wide{grid-template-columns:minmax(0,56%) minmax(0,1fr);}
+.film-feature--wide .film-feature__frame{aspect-ratio:16/9;max-width:none;}
+.film-feature--flip{grid-template-columns:minmax(0,1fr) minmax(0,56%);}
+.film-feature--flip .film-feature__frame{grid-column:2;grid-row:1;}
+.film-feature--flip .film-feature__body{grid-column:1;grid-row:1;}
 .film-feature__body{padding-bottom:clamp(4px,1.8vw,22px);min-width:0;}
 
 .film-rows{margin-top:clamp(96px,12vw,190px);display:flex;flex-direction:column;gap:clamp(88px,11vw,168px);}
@@ -324,6 +330,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px);}
 .film-grid--wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(24px,3vw,44px);}
 .film-card{display:flex;flex-direction:column;align-items:flex-start;text-align:start;width:100%;color:inherit;cursor:pointer;background:none;border:0;padding:0;}
 .film-card__poster{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#E3DACC;}
+.film-card--tall .film-card__poster{aspect-ratio:3/4;}
 .film-card .film-title{font-size:clamp(1.55rem,2.2vw,2rem);}
 .film-card .film-desc{max-width:44ch;font-size:.9rem;margin-top:14px;}
 .film-card .film-watch{margin-top:18px;}
@@ -644,6 +651,9 @@ html[lang="ar"] .hero-title br{display:none;}
   .nav-inner{height:74px;}
   .menu-head{height:74px;}
   .film-feature{grid-template-columns:1fr;row-gap:24px;}
+  .film-feature--wide,.film-feature--flip{grid-template-columns:1fr;}
+  .film-feature--flip .film-feature__frame{grid-column:1;grid-row:1;}
+  .film-feature--flip .film-feature__body{grid-column:1;grid-row:2;}
   .film-feature__frame{max-width:none;}
   .film-row{grid-template-columns:1fr;row-gap:22px;}
   .film-row__media,.film-row--flip .film-row__media{grid-column:1;grid-row:1;max-width:none;justify-self:stretch;}

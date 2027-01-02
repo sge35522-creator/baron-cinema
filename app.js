@@ -10,7 +10,7 @@
   var I18N = window.BARON_I18N || {};
   var STORE_KEY = 'baron-cinema-lang';
   // v9.2: cache-busting query for every asset reference (mobile browsers drop stale v8/v9 cache)
-  var VERSION = '9.2.1';
+  var VERSION = '9.2.2';
   function posterSrc(film) { return film.poster + '?v=' + VERSION; }
   function videoSrc(film) { return film.video + '?v=' + VERSION; }
 
@@ -59,6 +59,24 @@
   // v9: vertical editorial rows (02–04) and the six wide-screen chapters (05–10), all languages
   var FILM_ROWS = ['f2', 'f3', 'f4'];
   var WIDE_CHAPTERS = ['f6', 'f7', 'f8', 'f9', 'f10', 'f11'];
+
+  // v9.2.2 — Korean shelf order (user-specified 2027-01-02). Other languages keep the global order above.
+  //   1) 3D 동화 시네마  →  2) 실사 시네마(시네마틱 실사)  →  3) 애니메이션 스타일(청춘 2D · 수채화 2D)
+  //   → 4) 글로벌(해외 다인종) 영상 6편
+  var KO_ORDER = ['f9', 'f7', 'f10', 'f8', 'f1', 'f2', 'f3', 'f4', 'f6', 'f11'];
+  var KO_FEATURE = 'f9';
+  var KO_LIVE = 'f7';
+  var KO_ANIM = ['f10', 'f8'];
+  var KO_GLOBAL = ['f1', 'f2', 'f3', 'f4', 'f6', 'f11'];
+  var KO_TALL = ['f1', 'f2', 'f3', 'f4'];
+  function filmNum(id, lang) {
+    var l = lang || state.lang;
+    if (l === 'ko') {
+      var i = KO_ORDER.indexOf(id);
+      if (i !== -1) return (i < 9 ? '0' : '') + (i + 1);
+    }
+    return FILMS[id].num;
+  }
 
   var state = { lang: 'en', lastFocus: null, copyTimer: 0 };
 
@@ -141,17 +159,25 @@
   /* ------------------------------------------------------------------ */
   /* Hero — full-bleed editorial frame (flagship film 01 for every lang) */
   /* ------------------------------------------------------------------ */
-  function heroFlagship() { return 'f1'; }
+  function heroFlagship(lang) { return lang === 'ko' ? KO_FEATURE : 'f1'; }
 
   function renderHero(lang) {
     var id = heroFlagship(lang);
     var film = FILMS[id];
     var item = t('films.items.' + id, lang) || {};
     var img = $('#heroPoster');
-    img.src = posterSrc(film);
+    // Korean hero is film 08 3D Fairytale — use a 9:16 poster crop on phones so faces stay in frame
+    var portrait = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    if (lang === 'ko' && id === KO_FEATURE && portrait) {
+      img.src = 'film8_hero.webp?v=' + VERSION;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', '1280');
+    } else {
+      img.src = posterSrc(film);
+      img.setAttribute('width', film.wide ? '1200' : '720');
+      img.setAttribute('height', film.wide ? '675' : '960');
+    }
     img.alt = item.title || '';
-    img.setAttribute('width', film.wide ? '1200' : '720');
-    img.setAttribute('height', film.wide ? '675' : '960');
     $('#heroNow').textContent = t('hero.nowShowing', lang) || '';
     $('#heroNowTitle').textContent = item.title || '';
     var play = $('#heroPlay');
@@ -186,7 +212,7 @@
     var film = FILMS[id];
     var item = t('films.items.' + id, lang);
     return {
-      num: film.num,
+      num: filmNum(id, lang),
       title: item.title,
       meta: item.meta,
       desc: item.desc
@@ -232,17 +258,36 @@
     return btn;
   }
 
-  function buildWideCard(id, lang, index) {
+  function buildWideFeature(id, lang, flip) {
+    var film = FILMS[id];
+    var b = filmBody(id, lang);
+    var btn = el('button', 'film-feature film-feature--wide reveal' + (flip ? ' film-feature--flip' : ''));
+    btn.type = 'button';
+    btn.dataset.film = id;
+    btn.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + b.title);
+    btn.innerHTML =
+      '<span class="film-feature__frame"><img src="' + posterSrc(film) + '" alt="' + escAttr(b.title) + '" width="1200" height="675">' + playIcon() + '</span>' +
+      '<span class="film-feature__body">' +
+        '<span class="film-num">' + b.num + '</span>' +
+        '<span class="film-title">' + escAttr(b.title) + '</span>' +
+        '<span class="film-meta">' + escAttr(b.meta) + '</span>' +
+        '<span class="film-desc">' + escAttr(b.desc) + '</span>' +
+        '<span class="film-watch">' + escAttr(t('films.watch', lang)) + ' <span class="arrow" aria-hidden="true">→</span></span>' +
+      '</span>';
+    return btn;
+  }
+
+  function buildWideCard(id, lang, index, tall) {
     var film = FILMS[id];
     var item = t('films.items.' + id, lang);
-    var card = el('button', 'film-card reveal');
+    var card = el('button', 'film-card reveal' + (tall ? ' film-card--tall' : ''));
     card.type = 'button';
     card.dataset.film = id;
     card.style.setProperty('--d', (index * 0.07) + 's');
     card.setAttribute('aria-label', t('a11y.play', lang) + ' — ' + item.title);
     card.innerHTML =
-      '<span class="film-card__poster"><img src="' + posterSrc(film) + '" alt="' + escAttr(item.title) + '" loading="lazy" width="1200" height="675">' + playIcon() + '</span>' +
-      '<span class="film-num">' + film.num + '</span>' +
+      '<span class="film-card__poster"><img src="' + posterSrc(film) + '" alt="' + escAttr(item.title) + '" loading="lazy" width="' + (tall ? '720' : '1200') + '" height="' + (tall ? '960' : '675') + '">' + playIcon() + '</span>' +
+      '<span class="film-num">' + filmNum(id, lang) + '</span>' +
       '<span class="film-title">' + escAttr(item.title) + '</span>' +
       '<span class="film-meta">' + escAttr(item.meta) + '</span>' +
       '<span class="film-desc">' + escAttr(item.desc) + '</span>' +
@@ -250,42 +295,74 @@
     return card;
   }
 
-  function renderFilms(lang) {
-    // 1) Signature feature — film 01, a large editorial frame
+  function buildChapter(lang, copy, ids, tallIds) {
+    var wrap = el('div', 'ko-four');
+    var head = el('header', 'ko-four-head reveal');
+    head.innerHTML =
+      '<p class="eyebrow">' + escAttr(copy.eyebrow || '') + '</p>' +
+      '<h3>' + (copy.titleHtml || '') + '</h3>' +
+      '<span class="rule" aria-hidden="true"></span>' +
+      '<p class="ko-four-intro">' + escAttr(copy.intro || '') + '</p>';
+    wrap.appendChild(head);
+    var grid = el('div', 'film-grid--wide');
+    ids.forEach(function (id, i) {
+      grid.appendChild(buildWideCard(id, lang, i, !!(tallIds && tallIds.indexOf(id) !== -1)));
+    });
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  // v9.2.2 — Korean render path: user-specified shelf order with its own chapter headings.
+  function renderKoreanFeatures(lang) {
     var featureMount = $('#filmFeature');
     featureMount.innerHTML = '';
-    featureMount.appendChild(buildFilmFeature('f1', lang));
+    featureMount.appendChild(buildWideFeature(KO_FEATURE, lang, false));
 
-    // 2) Asymmetric two-column editorial rows — 02 · 03 · 04
     var rows = $('#filmRows');
     rows.innerHTML = '';
-    FILM_ROWS.forEach(function (id, i) {
-      rows.appendChild(buildFilmRow(id, lang, i, i % 2 === 1));
-    });
+    rows.appendChild(buildWideFeature(KO_LIVE, lang, true));
 
-    // 3) v9: the bonus single-card mount is retired — film 05 now opens the wide chapter grid
-    var bonusMount = $('#bonusMount');
-    if (bonusMount) bonusMount.innerHTML = '';
+    var animMount = $('#bonusMount');
+    if (animMount) {
+      animMount.innerHTML = '';
+      animMount.appendChild(buildChapter(lang, t('films.koAnim', lang) || {}, KO_ANIM));
+    }
+    var globalMount = $('#fourMount');
+    if (globalMount) {
+      globalMount.innerHTML = '';
+      globalMount.appendChild(buildChapter(lang, t('films.koGlobal', lang) || {}, KO_GLOBAL, KO_TALL));
+    }
+  }
 
-    // 4) Wide-screen chapters 05–10 (every language) — 2-column magazine grid
-    var fourMount = $('#fourMount');
-    if (fourMount) {
-      fourMount.innerHTML = '';
-      var wideCopy = t('films.wide', lang) || {};
-      var wideReady = WIDE_CHAPTERS.every(function (id) { return FILMS[id] && t('films.items.' + id, lang); });
-      if (wideReady) {
-        var wide = el('div', 'ko-four');
-        var wideHead = el('header', 'ko-four-head reveal');
-        wideHead.innerHTML =
-          '<p class="eyebrow">' + escAttr(wideCopy.eyebrow || '') + '</p>' +
-          '<h3>' + (wideCopy.titleHtml || '') + '</h3>' +
-          '<span class="rule" aria-hidden="true"></span>' +
-          '<p class="ko-four-intro">' + escAttr(wideCopy.intro || '') + '</p>';
-        wide.appendChild(wideHead);
-        var wideGrid = el('div', 'film-grid--wide');
-        WIDE_CHAPTERS.forEach(function (id, i) { wideGrid.appendChild(buildWideCard(id, lang, i)); });
-        wide.appendChild(wideGrid);
-        fourMount.appendChild(wide);
+  function renderFilms(lang) {
+    if (lang === 'ko') {
+      renderKoreanFeatures(lang);
+    } else {
+      // 1) Signature feature — film 01, a large editorial frame
+      var featureMount = $('#filmFeature');
+      featureMount.innerHTML = '';
+      featureMount.appendChild(buildFilmFeature('f1', lang));
+
+      // 2) Asymmetric two-column editorial rows — 02 · 03 · 04
+      var rows = $('#filmRows');
+      rows.innerHTML = '';
+      FILM_ROWS.forEach(function (id, i) {
+        rows.appendChild(buildFilmRow(id, lang, i, i % 2 === 1));
+      });
+
+      // 3) v9: the bonus single-card mount is retired — film 05 now opens the wide chapter grid
+      var bonusMount = $('#bonusMount');
+      if (bonusMount) bonusMount.innerHTML = '';
+
+      // 4) Wide-screen chapters 05–10 (every language) — 2-column magazine grid
+      var fourMount = $('#fourMount');
+      if (fourMount) {
+        fourMount.innerHTML = '';
+        var wideCopy = t('films.wide', lang) || {};
+        var wideReady = WIDE_CHAPTERS.every(function (id) { return FILMS[id] && t('films.items.' + id, lang); });
+        if (wideReady) {
+          fourMount.appendChild(buildChapter(lang, wideCopy, WIDE_CHAPTERS));
+        }
       }
     }
 
@@ -576,7 +653,7 @@
     var driveId = lang === 'ko' ? film.ko : film.en;
 
     theater.classList.toggle('is-wide', !!film.wide);
-    $('#theaterMeta').textContent = film.num + ' · ' + item.meta;
+    $('#theaterMeta').textContent = filmNum(id, lang) + ' · ' + item.meta;
     $('#theaterTitle').textContent = item.title;
     $('#theaterNote').textContent = d.modal.note;
     var frame = $('#theaterFrame');
